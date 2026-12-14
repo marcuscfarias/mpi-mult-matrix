@@ -1,0 +1,8 @@
+# Build artifacts
+*.o
+bin/*
+!bin/.gitkeep
+
+# VTune result directories: large and machine-specific; exported CSVs live in results/raw/
+vtune/results/*
+!vtune/results/.gitkeep
