@@ -10,3 +10,7 @@ vtune/results/*
 # Generated matrices: large, and reproducible from size, name and seed
 data/*
 !data/.gitkeep
+
+# Local only: working notes and tests
+tasks/
+tests/
