@@ -11,13 +11,18 @@ remove = rm -f $(1)
 endif
 
 MATRIX = src/common/matrix.c src/common/matrix.h
+SEQ = src/seq/algorithm_seq.c src/seq/algorithm_seq.h
 
+PROGRAMS = bin/matmul_seq$(EXE)
 TOOLS = bin/matgen$(EXE) bin/matview$(EXE)
-TESTS = bin/test_matrix$(EXE)
+TESTS = bin/test_matrix$(EXE) bin/test_matmul$(EXE)
 
 .PHONY: all test clean
 
-all: $(TOOLS)
+all: $(PROGRAMS) $(TOOLS)
+
+bin/matmul_seq$(EXE): src/seq/main_seq.c $(SEQ) $(MATRIX)
+	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
 
 bin/matgen$(EXE): src/tools/matgen.c src/tools/args.h $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
@@ -28,9 +33,13 @@ bin/matview$(EXE): src/tools/matview.c src/tools/args.h $(MATRIX)
 bin/test_matrix$(EXE): tests/test_matrix.c $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
 
-test: bin/test_matrix$(EXE)
+bin/test_matmul$(EXE): tests/test_matmul.c $(SEQ) $(MATRIX)
+	$(CC) $(CFLAGS) -Isrc/seq -o $@ $(filter %.c,$^)
+
+test: $(TESTS)
 	bin/test_matrix$(EXE)
+	bin/test_matmul$(EXE)
 
 # Generated matrices in data/ are kept: they are inputs, not build output
 clean:
-	$(call remove,$(TOOLS) $(TESTS))
+	$(call remove,$(PROGRAMS) $(TOOLS) $(TESTS))
