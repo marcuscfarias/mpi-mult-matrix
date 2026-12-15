@@ -31,6 +31,14 @@ void matrix_free(Matrix *m);
 /* Uniform values in [MATRIX_MIN_VALUE, MATRIX_MAX_VALUE]. */
 void matrix_fill_random(Matrix *m, uint32_t seed);
 
+/* Depends on the position of each value, so misplaced blocks are detected too.
+ * Compares results between versions without writing them to disk. */
+uint64_t matrix_checksum(const Matrix *m);
+
+/* Prints to stdout, with aligned columns. With more than max rows or columns,
+ * only the first and last ones are shown. */
+void matrix_print(const Matrix *m, int max);
+
 /* Builds "MATRIX_DIR/name"; rejects names that carry a directory. */
 int matrix_path(char *path, size_t size, const char *name);
 

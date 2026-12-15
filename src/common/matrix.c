@@ -8,6 +8,8 @@
 #define MAGIC "MATRIX01"
 #define MAGIC_BYTES 8
 
+#define MIN_PRINT_WIDTH 4
+
 _Static_assert(sizeof(int) == 4, "the file format stores 32-bit int");
 
 typedef struct {
@@ -65,6 +67,69 @@ void matrix_fill_random(Matrix *m, uint32_t seed)
     m->seed = seed;
     for (size_t i = 0; i < count; i++)
         m->data[i] = (int)(next_random(&state) % range) + MATRIX_MIN_VALUE;
+}
+
+/* FNV-1a, taking one 32-bit value at a time instead of one byte. */
+uint64_t matrix_checksum(const Matrix *m)
+{
+    const size_t count = element_count(m);
+    uint64_t hash = UINT64_C(0xCBF29CE484222325);
+
+    for (size_t i = 0; i < count; i++)
+        hash = (hash ^ (uint32_t)m->data[i]) * UINT64_C(0x100000001B3);
+    return hash;
+}
+
+static int is_hidden(int index, int count, int max)
+{
+    return count > max && index >= max - max / 2 && index < count - max / 2;
+}
+
+/* Products are much wider than the generated inputs. */
+static int print_width(const Matrix *m)
+{
+    const size_t count = element_count(m);
+    int min = 0, max = 0;
+
+    for (size_t i = 0; i < count; i++) {
+        if (m->data[i] < min) min = m->data[i];
+        if (m->data[i] > max) max = m->data[i];
+    }
+    int width = MIN_PRINT_WIDTH;
+    const int min_width = snprintf(NULL, 0, "%d", min);
+    const int max_width = snprintf(NULL, 0, "%d", max);
+    if (min_width > width) width = min_width;
+    if (max_width > width) width = max_width;
+    return width;
+}
+
+static void print_row(const Matrix *m, int row, int max, int width)
+{
+    const int *values = m->data + (size_t)row * (size_t)m->cols;
+
+    for (int j = 0; j < m->cols; j++) {
+        if (is_hidden(j, m->cols, max)) {
+            printf(" %*s", width, "...");
+            j = m->cols - max / 2 - 1;
+        } else {
+            printf(" %*d", width, values[j]);
+        }
+    }
+    printf("\n");
+}
+
+void matrix_print(const Matrix *m, int max)
+{
+    const int width = print_width(m);
+
+    for (int i = 0; i < m->rows; i++) {
+        if (is_hidden(i, m->rows, max)) {
+            printf(" %*s\n", width, "...");
+            i = m->rows - max / 2 - 1;
+        } else {
+            print_row(m, i, max, width);
+        }
+    }
 }
 
 int matrix_path(char *path, size_t size, const char *name)
