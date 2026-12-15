@@ -1,3 +1,5 @@
+#include "timer.h" /* first: see the note in it */
+
 #include "algorithm_seq.h"
 #include "matrix.h"
 
@@ -29,7 +31,7 @@ static int multiply(const Matrix *A, const Matrix *B, Matrix *C)
     if (matrix_alloc(C, A->rows, B->cols) != 0)
         return -1;
 
-    matmul(A->data, B->data, C->data, A->rows, B->cols, A->cols);
+    matmul(A->data, B->data, C->data, A->rows, A->cols, B->cols);
     return 0;
 }
 
@@ -45,16 +47,28 @@ int main(int argc, char *argv[])
     Matrix A = {0}, B = {0}, C = {0};
     int status = EXIT_FAILURE;
 
-    if (read_input(argv[1], &A) == 0 &&
-        read_input(argv[2], &B) == 0 &&
-        multiply(&A, &B, &C) == 0) {
-        printf("m=%d n=%d k=%d checksum=%016" PRIx64 "\n",
-               A.rows, B.cols, A.cols, matrix_checksum(&C));
-        if (print)
-            matrix_print(&C, INT_MAX);
-        status = EXIT_SUCCESS;
-    }
+    const double start = timer_now();
+    if (read_input(argv[1], &A) != 0 || read_input(argv[2], &B) != 0)
+        goto cleanup;
 
+    /* The official time of every version: from A and B in memory to C ready. */
+    const double inputs_ready = timer_now();
+    if (multiply(&A, &B, &C) != 0)
+        goto cleanup;
+    const double product_ready = timer_now();
+
+    const uint64_t checksum = matrix_checksum(&C);
+    const double end = timer_now();
+
+    printf("m=%d n=%d p=%d checksum=%016" PRIx64
+           " read_s=%.6f multiply_s=%.6f total_s=%.6f\n",
+           A.rows, A.cols, B.cols, checksum,
+           inputs_ready - start, product_ready - inputs_ready, end - start);
+    if (print)
+        matrix_print(&C, INT_MAX);
+    status = EXIT_SUCCESS;
+
+cleanup:
     matrix_free(&A);
     matrix_free(&B);
     matrix_free(&C);

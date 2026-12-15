@@ -1,5 +1,11 @@
 CC = gcc
-CFLAGS = -std=c11 -O2 -Wall -Wextra -Isrc/common
+# Same level for every version, so that a difference in time comes from the code.
+# To try another one: make clean && make OPT="-O3 -march=haswell"
+OPT = -O2
+# For VTune: source lines (its 2021.1.1 release on PCAD cannot read the DWARF 5
+# that plain -g gives) and complete call stacks.
+PROFILING = -gdwarf-4 -fno-omit-frame-pointer
+CFLAGS = -std=c11 $(OPT) $(PROFILING) -Wall -Wextra -Isrc/common
 
 ifeq ($(OS),Windows_NT)
 EXE = .exe
@@ -21,7 +27,7 @@ TESTS = bin/test_matrix$(EXE) bin/test_matmul$(EXE)
 
 all: $(PROGRAMS) $(TOOLS)
 
-bin/matmul_seq$(EXE): src/seq/main_seq.c $(SEQ) $(MATRIX)
+bin/matmul_seq$(EXE): src/seq/main_seq.c src/common/timer.h $(SEQ) $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
 
 bin/matgen$(EXE): src/tools/matgen.c src/tools/args.h $(MATRIX)
