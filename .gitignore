@@ -3,9 +3,10 @@
 bin/*
 !bin/.gitkeep
 
-# VTune result directories: large and machine-specific; exported CSVs live in results/raw/
-vtune/results/*
-!vtune/results/.gitkeep
+# Raw VTune results, only for its GUI: large and machine-specific. The reports
+# exported from them are kept next to these.
+results/raw/**/vtune/
+results/raw/**/vtune.tar.gz
 
 # Generated matrices: large, and reproducible from size, name and seed
 data/*
