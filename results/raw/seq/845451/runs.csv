@@ -1,0 +1,3 @@
+version,n,cores,nodes,rep,analysis,opt,read_s,multiply_s,total_s,elapsed_s,kernel_cpu_s,cpi,memory_bound_pct,cache_bound_pct,dram_avg_gbs,dram_package_avg_gbs,checksum
+seq,10000,1,1,1,hotspots,-O2,0.384687,2928.762613,2929.292258,2929.09,2909.973264,1.087,,,,,9ceee8e9f35b12f8
+seq,10000,1,1,1,hpc-performance,-O2,0.423110,2928.959708,2929.527829,2929.35,,1.085,68.9,15.1,0.113,1.999,9ceee8e9f35b12f8

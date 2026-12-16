@@ -1,0 +1,5 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate
+algorithm_seq.c,15,0.631459,0.631459,0.0,0.631459,0.0,0.0,0.0,0.0,0.0,4807000000,67.4,67.4,0.344498
+algorithm_seq.c,16,0.230533,0.230533,0.010023,0.220509,0.0,0.0,0.0,0.0,0.0,1610000000,46.4,46.4,0.357143
+algorithm_seq.c,16,0.100232,0.100232,0.0,0.100232,0.0,0.0,0.0,0.0,0.0,1196000000,42.0,42.0,0.557692
+[Unknown source file],[Unknown],0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,

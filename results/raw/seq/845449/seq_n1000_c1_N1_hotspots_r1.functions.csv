@@ -1,0 +1,3 @@
+Function,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate,Module,Function (Full),Source File,Start Address
+matmul,0.962223,0.962223,0.010023,0.952200,0.0,0.0,0.0,0.0,0.0,7613000000,57.5,57.5,0.380665,matmul_seq,matmul,algorithm_seq.c,0x14e0
+common_interrupt_return,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,vmlinux,common_interrupt_return,[Unknown],0xffffffff85001150

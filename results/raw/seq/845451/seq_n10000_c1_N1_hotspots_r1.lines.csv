@@ -1,0 +1,9 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate
+algorithm_seq.c,15,2544.769490,2544.769490,0.0,2544.769490,0.0,0.0,0.0,0.0,0.0,6982501000000,20.3,20.3,1.083386
+algorithm_seq.c,16,199.460839,199.460839,0.0,199.460839,0.0,0.0,0.0,0.0,0.0,534704000000,20.3,20.3,1.174682
+algorithm_seq.c,16,165.732913,165.732913,0.0,165.732913,0.0,0.0,0.0,0.0,0.0,487278000000,18.9,18.9,1.027282
+[Unknown source file],[Unknown],5.622991,5.582899,0.010023,5.572876,0.0,0.0,0.0,0.040093,0.0,5451000000,11.5,11.5,3.168776
+matrix.c,78,0.040093,0.040093,0.0,0.040093,0.0,0.0,0.0,0.0,0.0,276000000,33.8,33.8,0.750000
+matrix.c,79,0.030069,0.030069,0.0,0.030069,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0
+algorithm_seq.c,14,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,23000000,,,1.000000
+algorithm_seq.c,13,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,23000000,0.0,0.0,4.000000

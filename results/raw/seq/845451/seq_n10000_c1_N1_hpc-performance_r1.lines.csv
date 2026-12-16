@@ -1,0 +1,12 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Memory Bound(%),Memory Bound:L1 Bound(%),Memory Bound:DRAM Bound,Memory Bound:Store Bound(%),NUMA: % of Remote Accesses(%),Instructions Retired,CPI Rate,Average CPU Frequency
+algorithm_seq.c,15,2533.583646,2533.583646,0.010023,2533.573622,0.0,0.0,0.0,0.0,0.0,69.3,15.4,N/A with HT on,0.0,0.0,6985445000000,1.078923,2974740941.747081
+algorithm_seq.c,16,200.362923,200.362923,0.0,200.362923,0.0,0.0,0.0,0.0,0.0,64.0,12.6,N/A with HT on,0.0,0.0,534635000000,1.184685,3161133762.965383
+algorithm_seq.c,16,170.714422,170.714422,0.0,170.714422,0.0,0.0,0.0,0.0,0.0,69.4,13.0,N/A with HT on,0.0,0.0,484771000000,1.045310,2968325659.640207
+[Unknown source file],[Unknown],5.442575,5.392459,0.010023,5.382436,0.0,0.0,0.0,0.050116,0.0,55.9,23.7,N/A with HT on,10.2,0.0,6049000000,2.730038,3034225727.915285
+matrix.c,78,0.070162,0.070162,0.0,0.070162,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,345000000,0.466667,2294686031.000000
+algorithm_seq.c,14,0.040093,0.040093,0.0,0.040093,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,46000000,0.500000,573671507.750000
+algorithm_seq.c,15,0.020046,0.020046,0.0,0.020046,0.0,0.0,0.0,0.0,0.0,,100.0,N/A with HT on,0.0,0.0,92000000,1.500000,6884058093.000000
+algorithm_seq.c,13,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,0,,2294686031.000000
+algorithm_seq.c,13,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,0,,6884058093.000000
+matrix.c,79,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,,6884058093.000000
+matrix.c,79,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,0.0,0.0

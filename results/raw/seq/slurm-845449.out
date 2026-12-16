@@ -1,0 +1,36 @@
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matmul_seq src/seq/main_seq.c src/seq/algorithm_seq.c src/common/matrix.c
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matgen src/tools/matgen.c src/common/matrix.c
+data/A1000.bin: 1000 x 1000, seed 710180306
+data/B1000.bin: 1000 x 1000, seed 2512142763
+data/A5000.bin: 5000 x 5000, seed 1733632078
+data/B5000.bin: 5000 x 5000, seed 3486945591
+[2026-12-15 17:05:31] timing n=1000 rep=1
+seq,1000,1,1,1,timing,-O2,0.005398,1.030326,1.037068,,,,,,,,32a27e1ad4194d62
+[2026-12-15 17:05:34] timing n=5000 rep=1
+seq,5000,1,1,1,timing,-O2,0.122001,374.456767,374.614921,,,,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:11:48] timing n=1000 rep=2
+seq,1000,1,1,2,timing,-O2,0.005131,1.024300,1.030771,,,,,,,,32a27e1ad4194d62
+[2026-12-15 17:11:50] timing n=5000 rep=2
+seq,5000,1,1,2,timing,-O2,0.104518,366.126939,366.267144,,,,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:17:57] timing n=1000 rep=3
+seq,1000,1,1,3,timing,-O2,0.004989,1.027354,1.033684,,,,,,,,32a27e1ad4194d62
+[2026-12-15 17:17:59] timing n=5000 rep=3
+seq,5000,1,1,3,timing,-O2,0.102082,373.853211,373.990958,,,,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:24:15] timing n=1000 rep=4
+seq,1000,1,1,4,timing,-O2,0.004159,1.030479,1.035987,,,,,,,,32a27e1ad4194d62
+[2026-12-15 17:24:17] timing n=5000 rep=4
+seq,5000,1,1,4,timing,-O2,0.104961,366.429192,366.570003,,,,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:30:24] timing n=1000 rep=5
+seq,1000,1,1,5,timing,-O2,0.004119,1.062209,1.067684,,,,,,,,32a27e1ad4194d62
+[2026-12-15 17:30:26] timing n=5000 rep=5
+seq,5000,1,1,5,timing,-O2,0.097656,366.531264,366.664699,,,,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:36:35] hotspots n=1000 rep=1
+seq,1000,1,1,1,hotspots,-O2,0.004135,1.034035,1.039521,1,0.962223,0.384,,,,,32a27e1ad4194d62
+[2026-12-15 17:37:43] hpc-performance n=1000 rep=1
+seq,1000,1,1,1,hpc-performance,-O2,0.004383,1.043831,1.049632,0.999,,0.385,16.8,4.8,0.030,0.020,32a27e1ad4194d62
+[2026-12-15 17:38:16] hotspots n=5000 rep=1
+seq,5000,1,1,1,hotspots,-O2,0.085352,369.221528,369.344488,369.261,366.927758,1.097,,,,,0c0be0c8f0baafcc
+[2026-12-15 17:45:04] hpc-performance n=5000 rep=1
+seq,5000,1,1,1,hpc-performance,-O2,0.086542,376.698838,376.821548,376.801,,1.116,69.6,15.4,0.107,2.000,0c0be0c8f0baafcc
+[2026-12-15 17:52:04] packing raw VTune results
+[2026-12-15 17:52:15] done: /home/users/mfarias/mpi-mult-matrix/results/raw/seq/845449

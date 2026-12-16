@@ -1,0 +1,15 @@
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matmul_seq src/seq/main_seq.c src/seq/algorithm_seq.c src/common/matrix.c
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matgen src/tools/matgen.c src/common/matrix.c
+data/A10000.bin: 10000 x 10000, seed 2557427272
+data/B10000.bin: 10000 x 10000, seed 1830374067
+[2026-12-15 17:52:29] timing n=10000 rep=1
+seq,10000,1,1,1,timing,-O2,0.418073,2909.352114,2909.913928,,,,,,,,9ceee8e9f35b12f8
+[2026-12-15 18:41:21] timing n=10000 rep=2
+seq,10000,1,1,2,timing,-O2,0.460480,2909.200614,2909.805082,,,,,,,,9ceee8e9f35b12f8
+[2026-12-15 19:29:52] timing n=10000 rep=3
+seq,10000,1,1,3,timing,-O2,0.409440,2922.666614,2923.226192,,,,,,,,9ceee8e9f35b12f8
+[2026-12-15 20:19:04] timing n=10000 rep=4
+seq,10000,1,1,4,timing,-O2,0.419286,2914.365696,2914.928869,,,,,,,,9ceee8e9f35b12f8
+[2026-12-15 21:07:40] timing n=10000 rep=5
+seq,10000,1,1,5,timing,-O2,0.403666,2906.356972,2906.904686,,,,,,,,9ceee8e9f35b12f8
+[2026-12-15 21:56:08] done: /home/users/mfarias/mpi-mult-matrix/results/raw/seq/845450

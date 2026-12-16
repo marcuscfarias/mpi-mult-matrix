@@ -1,0 +1,10 @@
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matmul_seq src/seq/main_seq.c src/seq/algorithm_seq.c src/common/matrix.c
+gcc -std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -o bin/matgen src/tools/matgen.c src/common/matrix.c
+data/A10000.bin: 10000 x 10000, seed 2557427272
+data/B10000.bin: 10000 x 10000, seed 1830374067
+[2026-12-15 23:25:02] hotspots n=10000 rep=1
+seq,10000,1,1,1,hotspots,-O2,0.384687,2928.762613,2929.292258,2929.09,2909.973264,1.087,,,,,9ceee8e9f35b12f8
+[2026-12-16 00:14:26] hpc-performance n=10000 rep=1
+seq,10000,1,1,1,hpc-performance,-O2,0.423110,2928.959708,2929.527829,2929.35,,1.085,68.9,15.1,0.113,1.999,9ceee8e9f35b12f8
+[2026-12-16 01:06:27] packing raw VTune results
+[2026-12-16 01:08:00] done: /home/users/mfarias/mpi-mult-matrix/results/raw/seq/845451
