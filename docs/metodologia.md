@@ -86,9 +86,15 @@ o resultado.
 Na raiz do projeto, no PCAD:
 
 ```
-sbatch --export=ALL,SIZES="1000 5000",REPS=5 --time=HH:MM:SS scripts/slurm/seq.slurm
+sbatch --export=ALL,SIZES="1000 5000",REPS=5 --time=01:15:00 scripts/slurm/seq.slurm
+sbatch --export=ALL,SIZES=10000,REPS=5,PROFILE=no --time=07:30:00 scripts/slurm/seq.slurm
+sbatch --export=ALL,SIZES=10000,REPS=0 --time=03:00:00 scripts/slurm/seq.slurm
 python3 scripts/summarize.py results/raw/seq/*/runs.csv > results/summary.csv
 ```
+
+O tamanho 10000 é dividido em dois jobs, que podem rodar em nós diferentes: as execuções oficiais
+(`PROFILE=no`) e as coletas do VTune (`REPS=0`). As 5 execuções oficiais de um mesmo tamanho ficam sempre
+no mesmo job, e portanto no mesmo nó. O checksum dos dois jobs deve ser igual.
 
 Todos os resultados ficam em `results/`, com uma pasta por job:
 

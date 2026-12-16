@@ -11,7 +11,10 @@
 # Measures the sequential version. From the project root on PCAD:
 #   sbatch --export=ALL,SIZES="1000 5000",REPS=5 --time=HH:MM:SS scripts/slurm/seq.slurm
 #
-# Optional: OPT, the optimization flags ("-O2" if not given).
+# Optional:
+#   OPT      the optimization flags ("-O2" if not given)
+#   PROFILE  "no" skips the VTune runs; REPS=0 keeps only them. Together they split
+#            a long size into two jobs, which may run on different nodes.
 
 # Before "set -u": the Intel script reads unset variables.
 source /home/intel/oneapi/vtune/2021.1.1/vtune-vars.sh > /dev/null
@@ -21,6 +24,8 @@ set -euo pipefail
 : "${SIZES:?give the matrix sizes, e.g. SIZES=\"1000 5000\"}"
 : "${REPS:?give the number of repetitions, e.g. REPS=5}"
 export OPT=${OPT:--O2}
+PROFILE=${PROFILE:-yes}
+case $PROFILE in yes|no) ;; *) echo "error: PROFILE must be yes or no" >&2; exit 1 ;; esac
 
 # Core 0 tends to serve interrupts.
 readonly PIN="taskset -c 2"
@@ -46,7 +51,7 @@ set_performance_governor() {
 record_environment() {
     echo "job=$SLURM_JOB_ID node=$(hostname) date=$(date -Is)"
     echo "commit=$(cat "$project/COMMIT" 2>/dev/null || echo unknown)"
-    echo "sizes=$SIZES reps=$REPS opt=$OPT pin=$PIN"
+    echo "sizes=$SIZES reps=$REPS profile=$PROFILE opt=$OPT pin=$PIN"
     echo "governor=$(sort -u /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor | xargs)"
     echo "driver=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver)"
     echo "no_turbo=$(cat /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null || echo n/a)"
@@ -91,16 +96,18 @@ for rep in $(seq 1 "$REPS"); do
         collect timing "$n" "$rep"
     done
 done
-for n in $SIZES; do
-    collect hotspots "$n" 1
-    collect hpc-performance "$n" 1
-done
+if [ "$PROFILE" = yes ]; then
+    for n in $SIZES; do
+        collect hotspots "$n" 1
+        collect hpc-performance "$n" 1
+    done
 
-# Raw results, to open in the VTune GUI: the local disk is not reachable from the
-# frontend and is purged. The GUI needs the binary to show the assembly.
-log "packing raw VTune results"
-cp bin/matmul_seq "$VTUNE_DIR"
-tar czf "$OUT_DIR/vtune.tar.gz" vtune
+    # Raw results, to open in the VTune GUI: the local disk is not reachable from
+    # the frontend and is purged. The GUI needs the binary to show the assembly.
+    log "packing raw VTune results"
+    cp bin/matmul_seq "$VTUNE_DIR"
+    tar czf "$OUT_DIR/vtune.tar.gz" vtune
+fi
 
 rm -f data/*.bin
 log "done: $OUT_DIR"
