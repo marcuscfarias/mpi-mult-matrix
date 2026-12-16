@@ -1,0 +1,16 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Memory Bound(%),Memory Bound:L1 Bound(%),Memory Bound:DRAM Bound,Memory Bound:Store Bound(%),NUMA: % of Remote Accesses(%),Instructions Retired,CPI Rate,Average CPU Frequency
+[Unknown source file],[Unknown],1.513497,1.513497,0.150347,1.363149,0.0,0.0,0.0,0.0,0.0,32.6,37.2,N/A with HT on,0.0,0.0,4462000000,0.927835,2735387438.543046
+kernel_ia.c,41,0.110255,0.110255,0.0,0.110255,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,460000000,0.350000,1460254809.363636
+kernel_ia.c,42,0.080185,0.080185,0.0,0.080185,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,506000000,0.181818,1147343064.500000
+kernel_ia.c,41,0.060139,0.060139,0.0,0.060139,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,759000000,0.272727,3442029193.500000
+kernel_ia.c,40,0.020046,0.020046,0.0,0.020046,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,161000000,0.285714,2294686129.000000
+kernel_ia.c,42,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,529000000,0.391304,20652175161.000000
+kernel_ia.c,41,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,69000000,0.0,0.0
+kernel_ia.c,41,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,230000000,0.300000,6884058387.000000
+kernel_ia.c,30,0.010023,0.010023,0.0,0.010023,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,,4589372258.000000
+kernel_ia.c,44,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,0.0,0.0
+kernel_ia.c,42,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,23000000,0.0,0.0
+kernel_ia.c,39,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,46000000,0.0,0.0
+kernel_ia.c,39,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,0,,
+kernel_ia.c,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,0.0,0.0
+kernel_ia.c,44,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,0,0.0,0.0

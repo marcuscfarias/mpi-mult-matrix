@@ -1,0 +1,40 @@
+Elapsed Time: 29.558s
+    CPI Rate: 0.652
+    Average CPU Frequency: 2.597 GHz 
+    Total Thread Count: 171
+Effective Physical Core Utilization: 83.4% (16.682 out of 20)
+    Effective Logical Core Utilization: 41.7% (16.685 out of 40)
+     | The metric value is low, which may signal a poor utilization of logical
+     | CPU cores while the utilization of physical cores is acceptable. Consider
+     | using logical cores, which in some cases can improve processor throughput
+     | and overall performance of multi-threaded applications.
+     |
+Memory Bound: 9.7% of Pipeline Slots
+    Cache Bound: 7.2% of Clockticks
+    DRAM Bound: N/A with HT on
+        DRAM Bandwidth Bound: 0.0% of Elapsed Time
+    NUMA: % of Remote Accesses: 20.0%
+
+    Bandwidth Utilization
+    Bandwidth Domain             Platform Maximum  Observed Maximum  Average  % of Elapsed Time with High BW Utilization(%)
+    ---------------------------  ----------------  ----------------  -------  ---------------------------------------------
+    DRAM, GB/sec                 116                         34.200    1.955                                           0.0%
+    DRAM Single-Package, GB/sec  58                          24.300    1.326                                           0.0%
+Collection and Platform Info
+    Application Command Line: mpirun "-np" "40" "--map-by" "ppr:20:node" "--bind-to" "core" "--mca" "oob_tcp_if_include" "192.168.30.0/24" "--mca" "btl_tcp_if_include" "192.168.30.0/24" "bin/matmul_ia" "A10000.bin" "B10000.bin" 
+    Operating System: 6.1.0-45-amd64 12.15
+    Computer Name: hype1
+    Result Size: 97.0 MB 
+    Collection start time: 19:14:17 16/12/2026 UTC
+    Collection stop time: 19:14:46 16/12/2026 UTC
+    Collector Type: Driverless Perf per-process sampling
+    CPU
+        Name: Intel(R) Xeon(R) E5/E7 v3 Processor code named Haswell
+        Frequency: 2.297 GHz 
+        Logical CPU Count: 40
+        Max DRAM Single-Package Bandwidth: 58.000 GB/s
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.

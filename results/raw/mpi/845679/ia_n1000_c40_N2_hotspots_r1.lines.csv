@@ -1,0 +1,13 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate
+[Unknown source file],[Unknown],7.068180,7.048157,0.110127,6.938030,0.0,0.0,0.0,0.020023,0.0,21827000000,31.9,31.9,0.850369
+kernel_ia.c,41,0.040046,0.040046,0.0,0.040046,0.0,0.0,0.0,0.0,0.0,207000000,100.0,100.0,0.333333
+kernel_ia.c,40,0.040046,0.040046,0.0,0.040046,0.0,0.0,0.0,0.0,0.0,46000000,100.0,100.0,1.000000
+kernel_ia.c,42,0.030035,0.030035,0.0,0.030035,0.0,0.0,0.0,0.0,0.0,368000000,54.3,54.3,0.250000
+kernel_ia.c,42,0.020023,0.020023,0.0,0.020023,0.0,0.0,0.0,0.0,0.0,322000000,94.2,94.2,0.142857
+kernel_ia.c,41,0.020023,0.020023,0.0,0.020023,0.0,0.0,0.0,0.0,0.0,230000000,61.1,61.1,0.400000
+kernel_ia.c,41,0.010012,0.010012,0.0,0.010012,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0
+kernel_ia.c,41,0.010012,0.010012,0.0,0.010012,0.0,0.0,0.0,0.0,0.0,23000000,,,0.0
+kernel_ia.c,41,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,138000000,32.6,32.6,0.666667
+kernel_ia.c,39,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,43.5,43.5,
+kernel_ia.c,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,23000000,0.0,0.0,0.0
+kernel_ia.c,44,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,23000000,0.0,0.0,0.0

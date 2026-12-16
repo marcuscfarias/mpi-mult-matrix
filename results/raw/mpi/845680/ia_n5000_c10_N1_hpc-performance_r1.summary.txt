@@ -1,0 +1,53 @@
+Elapsed Time: 7.724s
+    CPI Rate: 0.366
+    Average CPU Frequency: 2.596 GHz 
+    Total Thread Count: 104
+Effective Physical Core Utilization: 34.3% (6.868 out of 20)
+ | The metric value is low, which may signal a poor physical CPU cores
+ | utilization caused by:
+ |     - load imbalance
+ |     - threading runtime overhead
+ |     - contended synchronization
+ |     - thread/process underutilization
+ |     - incorrect affinity that utilizes logical cores instead of physical
+ |       cores
+ | Explore sub-metrics to estimate the efficiency of MPI and OpenMP parallelism
+ | or run the Locks and Waits analysis to identify parallel bottlenecks for
+ | other parallel runtimes.
+ |
+    Effective Logical Core Utilization: 16.7% (6.675 out of 40)
+     | The metric value is low, which may signal a poor logical CPU cores
+     | utilization. Consider improving physical core utilization as the first
+     | step and then look at opportunities to utilize logical cores, which in
+     | some cases can improve processor throughput and overall performance of
+     | multi-threaded applications.
+     |
+Memory Bound: 6.5% of Pipeline Slots
+    Cache Bound: 4.3% of Clockticks
+    DRAM Bound: N/A with HT on
+        DRAM Bandwidth Bound: 0.0% of Elapsed Time
+    NUMA: % of Remote Accesses: 0.0%
+
+    Bandwidth Utilization
+    Bandwidth Domain             Platform Maximum  Observed Maximum  Average  % of Elapsed Time with High BW Utilization(%)
+    ---------------------------  ----------------  ----------------  -------  ---------------------------------------------
+    DRAM, GB/sec                 116                         15.200    5.072                                           0.0%
+    DRAM Single-Package, GB/sec  58                          15.000    4.785                                           0.0%
+Collection and Platform Info
+    Application Command Line: mpirun "-np" "10" "--map-by" "ppr:10:node" "--bind-to" "core" "--mca" "oob_tcp_if_include" "192.168.30.0/24" "--mca" "btl_tcp_if_include" "192.168.30.0/24" "bin/matmul_ia" "A5000.bin" "B5000.bin" 
+    Operating System: 6.1.0-54-amd64 12.15
+    Computer Name: hype3
+    Result Size: 19.6 MB 
+    Collection start time: 20:30:50 16/12/2026 UTC
+    Collection stop time: 20:30:58 16/12/2026 UTC
+    Collector Type: Driverless Perf per-process sampling
+    CPU
+        Name: Intel(R) Xeon(R) E5/E7 v3 Processor code named Haswell
+        Frequency: 2.295 GHz 
+        Logical CPU Count: 40
+        Max DRAM Single-Package Bandwidth: 58.000 GB/s
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.

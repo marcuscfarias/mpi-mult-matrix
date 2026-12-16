@@ -1,0 +1,52 @@
+Elapsed Time: 21.362s
+    CPU Time: 376.139s
+        Effective Time: 375.818s
+            Idle: 0.130s
+            Poor: 375.688s
+            Ok: 0s
+            Ideal: 0s
+            Over: 0s
+        Spin Time: 0.321s
+        Overhead Time: 0s
+    Instructions Retired: 2,846,894,000,000
+    Microarchitecture Usage: 71.6% of Pipeline Slots
+        CPI Rate: 0.343
+    Total Thread Count: 164
+    Paused Time: 0s
+
+Top Hotspots
+Function                        Module     CPU Time
+------------------------------  ---------  --------
+update_row                      matmul_ia  337.359s
+entry_SYSRETQ_unsafe_stack      vmlinux      8.069s
+clear_page_erms                 vmlinux      4.520s
+copy_user_enhanced_fast_string  vmlinux      2.947s
+syscall_return_via_sysret       vmlinux      2.847s
+[Others]                        N/A         20.397s
+Effective Physical Core Utilization: 87.8% (17.562 out of 20)
+    Effective Logical Core Utilization: 44.0% (17.593 out of 40)
+     | The metric value is low, which may signal a poor utilization of logical
+     | CPU cores while the utilization of physical cores is acceptable. Consider
+     | using logical cores, which in some cases can improve processor throughput
+     | and overall performance of multi-threaded applications.
+     |
+Collection and Platform Info
+    Application Command Line: mpirun "-np" "20" "--map-by" "ppr:20:node" "--bind-to" "core" "--mca" "oob_tcp_if_include" "192.168.30.0/24" "--mca" "btl_tcp_if_include" "192.168.30.0/24" "bin/matmul_ia" "A10000.bin" "B10000.bin" 
+    Operating System: 6.1.0-54-amd64 12.15
+    Computer Name: hype3
+    Result Size: 79.5 MB 
+    Collection start time: 20:54:10 16/12/2026 UTC
+    Collection stop time: 20:54:32 16/12/2026 UTC
+    Collector Type: Driverless Perf per-process sampling
+    CPU
+        Name: Intel(R) Xeon(R) E5/E7 v3 Processor code named Haswell
+        Frequency: 2.295 GHz 
+        Logical CPU Count: 40
+        Cache Allocation Technology
+            Level 2 capability: not detected
+            Level 3 capability: not detected
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.
