@@ -5,7 +5,11 @@
 #
 # "timing" runs the command alone and gives the official time; the others run it
 # under VTune, to explain that time. The command must print checksum=, read_s=,
-# multiply_s= and total_s=.
+# multiply_s= and total_s=. The phases of the MPI versions (PHASES, below) are
+# recorded when printed, and left empty otherwise.
+#
+# An MPI program is given with its launcher (mpirun ... program). VTune then sees
+# only the node of process 0, and the CPU time adds up its processes.
 #
 # It knows nothing about the version being measured, which is described by:
 #   VERSION  CORES  NODES  OPT   labels copied to runs.csv
@@ -17,7 +21,8 @@
 set -euo pipefail
 
 readonly SAMPLING_MS=10   # the same for every size, so that overhead is comparable
-readonly HEADER=version,n,cores,nodes,rep,analysis,opt,read_s,multiply_s,total_s,elapsed_s,kernel_cpu_s,cpi,memory_bound_pct,cache_bound_pct,dram_avg_gbs,dram_package_avg_gbs,checksum
+readonly HEADER=version,n,cores,nodes,rep,analysis,opt,read_s,multiply_s,total_s,elapsed_s,kernel_cpu_s,cpi,memory_bound_pct,cache_bound_pct,dram_avg_gbs,dram_package_avg_gbs,distribute_s,compute_s,compute_min_s,gather_s,checksum
+readonly PHASES=(distribute_s compute_s compute_min_s gather_s)
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -67,10 +72,14 @@ dram_average() {
         index(line, domain) == 1 { print $(NF - 1); exit }' "$report.summary.txt"
 }
 
-# Value of "key=value" in the output of the program.
+# Value of "key=value" in the output of the program; empty if there is none.
+optional_program_value() {
+    sed -n "s/.*\b$1=\([0-9a-f.]*\).*/\1/p" "$report.stdout.txt"
+}
+
 program_value() {
     local value
-    value=$(sed -n "s/.*\b$1=\([0-9a-f.]*\).*/\1/p" "$report.stdout.txt")
+    value=$(optional_program_value "$1")
     [ -n "$value" ] || die "$name: no $1 in $report.stdout.txt"
     echo "$value"
 }
@@ -112,6 +121,10 @@ checksum=$(program_value checksum)
 read_s=$(program_value read_s)
 multiply_s=$(program_value multiply_s)
 total_s=$(program_value total_s)
+phases=''
+for phase in "${PHASES[@]}"; do
+    phases+=$(optional_program_value "$phase"),
+done
 
 elapsed='' kernel_cpu='' cpi='' memory_bound='' cache_bound='' dram='' dram_package=''
 if [ "$analysis" != timing ]; then
@@ -132,5 +145,5 @@ case $analysis in
 esac
 
 [ -f "$OUT_DIR/runs.csv" ] || echo "$HEADER" > "$OUT_DIR/runs.csv"
-echo "$VERSION,$n,$CORES,$NODES,$rep,$analysis,$OPT,$read_s,$multiply_s,$total_s,$elapsed,$kernel_cpu,$cpi,$memory_bound,$cache_bound,$dram,$dram_package,$checksum" \
+echo "$VERSION,$n,$CORES,$NODES,$rep,$analysis,$OPT,$read_s,$multiply_s,$total_s,$elapsed,$kernel_cpu,$cpi,$memory_bound,$cache_bound,$dram,$dram_package,$phases$checksum" \
     | tee -a "$OUT_DIR/runs.csv"

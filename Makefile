@@ -1,4 +1,6 @@
 CC = gcc
+# Open MPI's wrapper: calls gcc, adding only the MPI paths and libraries
+MPICC = mpicc
 # Same level for every version, so that a difference in time comes from the code.
 # To try another one: make clean && make OPT="-O3 -march=haswell"
 OPT = -O2
@@ -18,17 +20,28 @@ endif
 
 MATRIX = src/common/matrix.c src/common/matrix.h
 SEQ = src/seq/algorithm_seq.c src/seq/algorithm_seq.h
+# Every MPI version is this driver plus its own matmul_mpi()
+MPI_DRIVER = src/mpi/main_mpi.c src/mpi/matmul_mpi.h src/common/timer.h
+IA_KERNEL = src/ia/kernel_ia.c src/ia/kernel_ia.h
+IA = src/ia/algorithm_ia.c $(IA_KERNEL)
 
 PROGRAMS = bin/matmul_seq$(EXE)
+MPI_PROGRAMS = bin/matmul_ia$(EXE)
 TOOLS = bin/matgen$(EXE) bin/matview$(EXE)
-TESTS = bin/test_matrix$(EXE) bin/test_matmul$(EXE)
+TESTS = bin/test_matrix$(EXE) bin/test_matmul$(EXE) bin/test_kernel_ia$(EXE)
 
-.PHONY: all test clean
+.PHONY: all mpi test clean
 
+# The MPI versions are a separate target, so that the rest builds without MPI
 all: $(PROGRAMS) $(TOOLS)
+
+mpi: $(MPI_PROGRAMS)
 
 bin/matmul_seq$(EXE): src/seq/main_seq.c src/common/timer.h $(SEQ) $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
+
+bin/matmul_ia$(EXE): $(MPI_DRIVER) $(IA) $(MATRIX)
+	$(MPICC) $(CFLAGS) -Isrc/mpi -Isrc/ia -o $@ $(filter %.c,$^)
 
 bin/matgen$(EXE): src/tools/matgen.c src/tools/args.h $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
@@ -42,10 +55,14 @@ bin/test_matrix$(EXE): tests/test_matrix.c $(MATRIX)
 bin/test_matmul$(EXE): tests/test_matmul.c $(SEQ) $(MATRIX)
 	$(CC) $(CFLAGS) -Isrc/seq -o $@ $(filter %.c,$^)
 
+bin/test_kernel_ia$(EXE): tests/test_kernel_ia.c $(IA_KERNEL) $(SEQ) $(MATRIX)
+	$(CC) $(CFLAGS) -Isrc/ia -Isrc/seq -o $@ $(filter %.c,$^)
+
 test: $(TESTS)
 	bin/test_matrix$(EXE)
 	bin/test_matmul$(EXE)
+	bin/test_kernel_ia$(EXE)
 
 # Generated matrices in data/ are kept: they are inputs, not build output
 clean:
-	$(call remove,$(PROGRAMS) $(TOOLS) $(TESTS))
+	$(call remove,$(PROGRAMS) $(MPI_PROGRAMS) $(TOOLS) $(TESTS))

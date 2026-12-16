@@ -6,7 +6,7 @@
 Only the runs without VTune (timing) count, and the official time is multiply_s.
 Speedup is relative to the mean of the sequential version with the same n and the
 same optimization flags, and is left empty when that reference is not among the
-files.
+files. The MPI versions also get the mean of each phase.
 """
 import csv
 import statistics
@@ -16,11 +16,12 @@ from collections import defaultdict
 REFERENCE = "seq"
 OFFICIAL = "timing"
 OFFICIAL_TIME = "multiply_s"
+PHASES = ["distribute_s", "compute_s", "compute_min_s", "gather_s"]
 MIN_RUNS = 5
 MAX_CV_PCT = 5.0
 
 FIELDS = ["version", "opt", "n", "cores", "nodes", "runs", "mean_s", "stdev_s",
-          "cv_pct", "read_s", "total_s", "speedup", "efficiency"]
+          "cv_pct", "read_s", "total_s", "speedup", "efficiency", *PHASES]
 
 
 def read_runs(paths):
@@ -38,6 +39,13 @@ def read_runs(paths):
 
 def mean_of(runs, column):
     return statistics.mean(float(run[column]) for run in runs)
+
+
+def phase_mean(runs, phase):
+    """None for the sequential version, which has no phases."""
+    if not all(run.get(phase) for run in runs):
+        return None
+    return mean_of(runs, phase)
 
 
 def summarize(groups):
@@ -60,6 +68,7 @@ def summarize(groups):
             "total_s": mean_of(runs, "total_s"),
             "speedup": speedup,
             "efficiency": None if speedup is None else speedup / cores,
+            **{phase: phase_mean(runs, phase) for phase in PHASES},
         }
 
 

@@ -1,0 +1,23 @@
+Versão gerada pela IA
+
+1.
+The sequential algorithm is done. According to the @enunciado.pdf , we need to produce a high performance MPI implementation based on the sequential version and register each prompt into @prompts.txt . 
+We need to guarantee the same experimental conditions, so before start coding, show me the plan you are thinking of.
+
+2.
+It seems ok, keep your own decisions and proceed.
+
+3.
+Explain to me what you did in this AI version, and what the reading order should be. Only the MPI part.
+
+4.
+Taking only @src/mpi/main_mpi.c file as example, generate comments in the main() and run() methods considering the code snippets as blocks. For exemple: 1. this part do this 
+
+5.
+Generate a visual explainer for @src/ia/algorithm_ia.c 
+
+6.
+Based on hype 1-5 infrastructure, what type of tests would I do? 
+
+7.
+Run it
