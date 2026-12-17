@@ -136,7 +136,9 @@ fi
 case $analysis in
     hotspots)
         kernel_cpu=$(kernel_cpu_time)
-        [ -n "$kernel_cpu" ] || die "$name: no samples in function '$KERNEL'" ;;
+        # Possible in runs of a few milliseconds, and no reason to lose the next ones.
+        [ -n "$kernel_cpu" ] ||
+            echo "warning: $name: no samples in function '$KERNEL'" >&2 ;;
     hpc-performance)
         memory_bound=$(summary_value "Memory Bound")
         cache_bound=$(summary_value "Cache Bound")
