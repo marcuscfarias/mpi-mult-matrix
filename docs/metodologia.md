@@ -1,7 +1,8 @@
 # Metodologia experimental
 
 Vale para todas as versões (sequencial, gerada por IA e otimizada). Comparar versões só faz sentido
-se problema, dados, máquina, compilação e forma de medir forem os mesmos.
+se problema, dados, máquina e forma de medir forem os mesmos. A compilação também é a mesma, exceto na
+otimizada, em que as flags fazem parte da otimização.
 
 ## Ambiente
 
@@ -9,13 +10,16 @@ se problema, dados, máquina, compilação e forma de medir forem os mesmos.
 |---|---|
 | Máquina | Partição hype do PCAD. Por nó: 2 × Xeon E5-2650 v3 (Haswell, 2,3 GHz), 20 núcleos físicos, 128 GB |
 | Nós | hype1, hype2, hype3 e hype5, em uso exclusivo. hype4 está em manutenção |
-| Compilação | gcc do nó, `-std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer`. As versões MPI usam `mpicc`, que chama o mesmo gcc |
+| Compilação | gcc do nó, `-std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer`. A otimizada troca `-O2` por `-O3 -march=haswell`. As versões MPI usam `mpicc`, que chama o mesmo gcc |
 | MPI | Open MPI 4.1.4 do sistema, sobre TCP na rede privada dos nós (192.168.30.0/24) |
 | Medição | Cronômetro do próprio programa (tempo oficial) e Intel VTune 2021.1.1 (diagnóstico) |
 
 `-gdwarf-4` permite ao VTune ligar o tempo às linhas do código, e `-fno-omit-frame-pointer`, às
 chamadas de função. O nível de otimização pode ser revisto (`make OPT="-O3 -march=haswell"`), mas
 mudá-lo exige medir de novo todas as versões. Por isso ele é registrado em cada linha de resultado.
+
+A otimizada tem flags próprias (`OPTIMIZED_FLAGS` no `Makefile`), porque `-march=haswell` é o que permite
+usar AVX2. O speedup dela é calculado sobre a sequencial em `-O2`, a mesma referência da versão da IA.
 
 ## Problema
 
@@ -57,16 +61,18 @@ Cada versão MPI é medida com n = 1000, 5000 e 10000, 5 vezes em cada uma desta
 
 São 7 configurações × 3 tamanhos × 5 execuções = **105 execuções por versão**, fora as 2 coletas do VTune
 por configuração e tamanho (42 por versão). O limite é de 2 nós: bastam para medir o efeito da rede, e
-reservar 4 ocuparia toda a partição disponível. A versão da IA é medida primeiro sozinha. Quando a otimizada
-estiver pronta, as duas são medidas juntas, nos mesmos jobs, e é essa medição que vale para comparar uma
-com a outra. Execuções piloto, que só conferem o script, ficam em
+reservar 4 ocuparia toda a partição disponível. Cada versão é medida em jobs próprios, com as
+mesmas configurações, e a otimizada é comparada com as medições já feitas da versão da IA. Execuções
+piloto, que só conferem o script, ficam em
 `results/raw/pilot` e não entram nos resultados.
 
 ## Versões MPI
 
 Todas usam o mesmo programa principal (`src/mpi/main_mpi.c`), que lê as entradas, mede o tempo e calcula o
-checksum. Só muda a função `matmul_mpi()`, e por isso a diferença de tempo vem dela. As versões comparadas
-rodam no mesmo job, alternadas: quando a otimizada existir, a da IA é medida de novo junto com ela.
+checksum. Cada versão tem a sua função `matmul_mpi()`: `src/ia/algorithm_ia.c` e `src/opt/algorithm_opt.c`.
+Por enquanto, a otimizada mantém a comunicação da IA e muda o cálculo local: instruções AVX2 (8 inteiros por
+vez) e as flags acima. O ganho medido é o desse conjunto, e não o das intrínsecas isoladas. As duas versões
+são medidas em jobs e dias diferentes, com o mesmo script, em nós hype iguais e de uso exclusivo.
 
 ## Procedimento
 
@@ -92,7 +98,7 @@ rodam no mesmo job, alternadas: quando a otimizada existir, a da IA é medida de
 | Desbalanceamento | `compute_s` (processo mais lento) em relação a `compute_min_s` (mais rápido) |
 | Speedup | S = T_seq(n) / T(n, p) |
 | Eficiência | E = S / p |
-| Ganho sobre a IA | T_ia / T_opt, com mesmos n, núcleos e nós |
+| Ganho sobre a IA | T_ia / T_opt, com mesmos n, núcleos e nós, cada versão com as suas flags |
 
 `multiply_s` começa com A e B em memória e termina com C pronta, incluindo a alocação de C. Nas versões
 MPI, A e B começam no processo 0 e C termina nele: o tempo inclui distribuir os dados, calcular e reunir
@@ -128,6 +134,7 @@ sbatch --export=ALL,SIZES=10000,REPS=0 --time=03:00:00 scripts/slurm/seq.slurm
 export VERSIONS=ia SIZES="1000 5000 10000" REPS=5
 CORES_LIST="1 2 4 10 20" sbatch --nodes=1 --time=03:00:00 scripts/slurm/mpi.slurm
 CORES_LIST="20 40"       sbatch --nodes=2 --time=01:00:00 scripts/slurm/mpi.slurm
+# De novo com VERSIONS=opt, para a otimizada
 
 python3 scripts/summarize.py results/raw/*/*/runs.csv > results/summary.csv
 ```

@@ -15,6 +15,7 @@
 #   VERSIONS    programs to compare (bin/matmul_<version>), measured alternately
 #   CORES_LIST  total numbers of processes; each one is split evenly among the nodes
 #   OPT, PROFILE, REPS=0   as in seq.slurm
+#   OPTIMIZED_FLAGS        what the version "opt" is compiled with, instead of OPT
 #
 # The sequential results of each size must be in results/raw/seq: they give the
 # checksum that every run must repeat.
@@ -28,7 +29,8 @@ set -euo pipefail
 : "${SIZES:?give the matrix sizes, e.g. SIZES=\"1000 5000\"}"
 : "${CORES_LIST:?give the numbers of processes, e.g. CORES_LIST=\"1 2 4 10 20\"}"
 : "${REPS:?give the number of repetitions, e.g. REPS=5}"
-export OPT=${OPT:--O2}
+OPT=${OPT:--O2}
+OPTIMIZED_FLAGS=${OPTIMIZED_FLAGS:--O3 -march=haswell}
 PROFILE=${PROFILE:-yes}
 case $PROFILE in yes|no) ;; *) echo "error: PROFILE must be yes or no" >&2; exit 1 ;; esac
 
@@ -56,6 +58,7 @@ record_job() {
     echo "job=$SLURM_JOB_ID nodes=$SLURM_JOB_NODELIST date=$(date -Is)"
     echo "commit=$(cat "$project/COMMIT" 2>/dev/null || echo unknown)"
     echo "versions=$VERSIONS sizes=$SIZES cores=$CORES_LIST reps=$REPS profile=$PROFILE opt=$OPT"
+    echo "optimized_flags=$OPTIMIZED_FLAGS"
     echo "launcher=$(launcher '<cores>' '<cores per node>')"
     gcc --version | head -1
     mpirun --version | head -1
@@ -92,8 +95,17 @@ launcher() {
 # which names the function of the source even when the compiler inlined it.
 kernel_of() {
     case $1 in
-        ia) echo update_row ;;
-        *)  die "no kernel defined for version '$1'" ;;
+        ia)  echo update_row ;;
+        opt) echo update_row_avx2 ;;
+        *)   die "no kernel defined for version '$1'" ;;
+    esac
+}
+
+# Recorded with each result.
+flags_of() {
+    case $1 in
+        opt) echo "$OPTIMIZED_FLAGS" ;;
+        *)   echo "$OPT" ;;
     esac
 }
 
@@ -117,7 +129,7 @@ mkdir -p "$OUT_DIR"
 on_each_node mkdir -p "$work/bin" "$work/data" "$VTUNE_DIR"
 cp -r "$project/Makefile" "$project/src" "$work"
 cd "$work"
-make OPT="$OPT" bin/matgen $(printf 'bin/matmul_%s ' $VERSIONS)
+make OPT="$OPT" OPTIMIZED_FLAGS="$OPTIMIZED_FLAGS" bin/matgen $(printf 'bin/matmul_%s ' $VERSIONS)
 # The other nodes need the programs on their own disk; the inputs, only process 0.
 for version in $VERSIONS; do
     sbcast --force "bin/matmul_$version" "$work/bin/matmul_$version"
@@ -141,7 +153,7 @@ collect() {
     local analysis=$1 version=$2 n=$3 cores=$4 rep=$5
     log "$analysis $version n=$n cores=$cores rep=$rep"
     VERSION=$version CORES=$cores KERNEL=$(kernel_of "$version") \
-        EXPECTED_CHECKSUM=${checksums[$n]} "$project/scripts/collect.sh" \
+        OPT=$(flags_of "$version") EXPECTED_CHECKSUM=${checksums[$n]} "$project/scripts/collect.sh" \
         "$analysis" "$n" "$rep" $(launcher "$cores" $((cores / NODES))) \
         "bin/matmul_$version" "A$n.bin" "B$n.bin"
 }

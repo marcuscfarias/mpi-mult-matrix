@@ -6,7 +6,8 @@
 Only the runs without VTune (timing) count, and the official time is multiply_s.
 Speedup is relative to the mean of the sequential version with the same n and the
 same optimization flags, and is left empty when that reference is not among the
-files. The MPI versions also get the mean of each phase.
+files. The optimized version has flags of its own: its reference is the sequential
+version with REFERENCE_OPT. The MPI versions also get the mean of each phase.
 """
 import csv
 import statistics
@@ -14,6 +15,8 @@ import sys
 from collections import defaultdict
 
 REFERENCE = "seq"
+REFERENCE_OPT = "-O2"
+VERSIONS_WITH_OWN_FLAGS = {"opt"}
 OFFICIAL = "timing"
 OFFICIAL_TIME = "multiply_s"
 PHASES = ["distribute_s", "compute_s", "compute_min_s", "gather_s"]
@@ -59,7 +62,9 @@ def summarize(groups):
         # Sample standard deviation: the runs are a sample of the possible ones.
         stdev = (statistics.stdev(float(run[OFFICIAL_TIME]) for run in runs)
                  if len(runs) > 1 else None)
-        speedup = reference[opt, n] / mean if (opt, n) in reference else None
+        reference_opt = REFERENCE_OPT if version in VERSIONS_WITH_OWN_FLAGS else opt
+        reference_mean = reference.get((reference_opt, n))
+        speedup = None if reference_mean is None else reference_mean / mean
         yield {
             "version": version, "opt": opt, "n": n, "cores": cores, "nodes": nodes,
             "runs": len(runs), "mean_s": mean, "stdev_s": stdev,

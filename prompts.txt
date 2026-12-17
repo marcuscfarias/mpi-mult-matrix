@@ -21,3 +21,17 @@ Based on hype 1-5 infrastructure, what type of tests would I do?
 
 7.
 Run it
+
+Versão otimizada
+
+1.
+Based on the AI Version, I want to add some optimization for the code. The first one is adding AVX2, tell me how the program is going to be compiled and run.
+
+2.
+Why are not considering -o3 flag?
+
+3.
+create matmul_opt with the AVX2 intrinsics (add -o3 and -march=haswell flags). do not run the results yet, show what u have done
+
+4.
+Run all the tests
