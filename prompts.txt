@@ -35,3 +35,12 @@ create matmul_opt with the AVX2 intrinsics (add -o3 and -march=haswell flags). d
 
 4.
 Run all the tests
+
+5.
+Based on the AVX2 with SIMD version, lets make an optimization on this. I want an hybrid approach MPI + OpenMP, what should I do?
+
+6.
+Where would be our gain with this hybrid approach?
+
+7. 
+Generate the code for hybrid approach, do not run the tests yet.

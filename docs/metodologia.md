@@ -1,8 +1,8 @@
 # Metodologia experimental
 
-Vale para todas as versões (sequencial, gerada por IA e otimizada). Comparar versões só faz sentido
+Vale para todas as versões (sequencial, gerada por IA, otimizada e híbrida). Comparar versões só faz sentido
 se problema, dados, máquina e forma de medir forem os mesmos. A compilação também é a mesma, exceto na
-otimizada, em que as flags fazem parte da otimização.
+otimizada e na híbrida, em que as flags fazem parte da otimização.
 
 ## Ambiente
 
@@ -10,7 +10,7 @@ otimizada, em que as flags fazem parte da otimização.
 |---|---|
 | Máquina | Partição hype do PCAD. Por nó: 2 × Xeon E5-2650 v3 (Haswell, 2,3 GHz), 20 núcleos físicos, 128 GB |
 | Nós | hype1, hype2, hype3 e hype5, em uso exclusivo. hype4 está em manutenção |
-| Compilação | gcc do nó, `-std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer`. A otimizada troca `-O2` por `-O3 -march=haswell`. As versões MPI usam `mpicc`, que chama o mesmo gcc |
+| Compilação | gcc do nó, `-std=c11 -O2 -gdwarf-4 -fno-omit-frame-pointer`. A otimizada troca `-O2` por `-O3 -march=haswell`, e a híbrida acrescenta `-fopenmp` a essas. As versões MPI usam `mpicc`, que chama o mesmo gcc |
 | MPI | Open MPI 4.1.4 do sistema, sobre TCP na rede privada dos nós (192.168.30.0/24) |
 | Medição | Cronômetro do próprio programa (tempo oficial) e Intel VTune 2021.1.1 (diagnóstico) |
 
@@ -19,7 +19,8 @@ chamadas de função. O nível de otimização pode ser revisto (`make OPT="-O3 
 mudá-lo exige medir de novo todas as versões. Por isso ele é registrado em cada linha de resultado.
 
 A otimizada tem flags próprias (`OPTIMIZED_FLAGS` no `Makefile`), porque `-march=haswell` é o que permite
-usar AVX2. O speedup dela é calculado sobre a sequencial em `-O2`, a mesma referência da versão da IA.
+usar AVX2. A híbrida usa as mesmas, mais `-fopenmp` (`HYBRID_FLAGS`). O speedup das duas é calculado sobre a
+sequencial em `-O2`, a mesma referência da versão da IA.
 
 ## Problema
 
@@ -47,6 +48,12 @@ Cada processo MPI fica fixo em um núcleo físico, e um processador é preenchid
 processos usam dois processadores tanto em 1 nó quanto em 2 nós, e a comparação entre esses dois casos
 isola o custo da rede. `bindings.txt` registra a posição real de cada processo.
 
+Na híbrida, quem ocupa cada núcleo é uma thread, e não um processo. O número de núcleos é processos ×
+threads, e a comparação com as outras versões é sempre feita com o mesmo número de núcleos. Cada processo
+reserva os núcleos das suas threads (`--map-by ppr:<processos>:node:PE=<threads>`), e cada thread fica em um
+deles (`OMP_PLACES=cores`, `OMP_PROC_BIND=close`). O job para se algum processo receber outra quantidade de
+núcleos ou se o programa usar outro número de threads.
+
 A rede é fixada porque os nós têm outras interfaces (rede pública e Docker). Sem isso, o `mpirun` tenta
 antes um endereço inacessível e leva cerca de 2 minutos para iniciar em mais de um nó.
 
@@ -66,13 +73,30 @@ mesmas configurações, e a otimizada é comparada com as medições já feitas 
 piloto, que só conferem o script, ficam em
 `results/raw/pilot` e não entram nos resultados.
 
+A híbrida é medida com os mesmos números de núcleos, em dois arranjos (`PROCESSES_PER_NODE="1 2"`):
+
+| Processos por nó | Threads com 20 núcleos por nó | O que mostra |
+|---|---|---|
+| 1 | 20 | Uma só cópia de B por nó. As threads usam os dois processadores e parte da memória fica distante |
+| 2 | 10 | Um processo por processador: duas cópias de B por nó, com a memória próxima |
+
+O caso extremo, 20 processos com 1 thread, é a versão otimizada. Com 1 núcleo por nó, só o primeiro arranjo
+existe. São 13 configurações no total: 9 em 1 nó e 4 em 2 nós.
+
 ## Versões MPI
 
 Todas usam o mesmo programa principal (`src/mpi/main_mpi.c`), que lê as entradas, mede o tempo e calcula o
-checksum. Cada versão tem a sua função `matmul_mpi()`: `src/ia/algorithm_ia.c` e `src/opt/algorithm_opt.c`.
-Por enquanto, a otimizada mantém a comunicação da IA e muda o cálculo local: instruções AVX2 (8 inteiros por
+checksum. Cada versão tem a sua função `matmul_mpi()`: `src/ia/algorithm_ia.c`, `src/opt/algorithm_opt.c` e
+`src/hybrid/algorithm_hybrid.c`. A otimizada mantém a comunicação da IA e muda o cálculo local: instruções AVX2 (8 inteiros por
 vez) e as flags acima. O ganho medido é o desse conjunto, e não o das intrínsecas isoladas. As duas versões
 são medidas em jobs e dias diferentes, com o mesmo script, em nós hype iguais e de uso exclusivo.
+
+A híbrida combina MPI e OpenMP: o MPI divide as linhas de A entre os processos, e o OpenMP divide as linhas de
+cada processo entre as suas threads, que executam o mesmo kernel AVX2 da otimizada. A comunicação usa as
+mesmas chamadas, mas com menos processos: cada um precisa de uma cópia inteira de B, e as threads a
+compartilham. A diferença entre a híbrida e a otimizada, com os mesmos núcleos, é portanto o efeito de trocar
+processos por threads. Só a thread principal chama o MPI, sempre fora da região paralela
+(`MPI_THREAD_FUNNELED`).
 
 ## Procedimento
 
@@ -95,10 +119,11 @@ são medidas em jobs e dias diferentes, com o mesmo script, em nós hype iguais 
 | CPI (ciclos por instrução) | `hotspots` |
 | Memory Bound, Cache Bound, banda de memória | `hpc-performance` |
 | Distribuição, cálculo e reunião | `distribute_s`, `compute_s` e `gather_s` nas versões MPI: o maior valor entre os processos, com a espera incluída. Por isso a soma pode passar de T |
-| Desbalanceamento | `compute_s` (processo mais lento) em relação a `compute_min_s` (mais rápido) |
+| Desbalanceamento | `compute_s` (processo mais lento) em relação a `compute_min_s` (mais rápido). Na híbrida, não mostra a diferença entre as threads de um processo |
 | Speedup | S = T_seq(n) / T(n, p) |
 | Eficiência | E = S / p |
-| Ganho sobre a IA | T_ia / T_opt, com mesmos n, núcleos e nós, cada versão com as suas flags |
+| Ganho sobre a IA | T_ia / T_opt e T_ia / T_hybrid, com mesmos n, núcleos e nós, cada versão com as suas flags |
+| Ganho da parte híbrida | T_opt / T_hybrid, com mesmos n, núcleos e nós |
 
 `multiply_s` começa com A e B em memória e termina com C pronta, incluindo a alocação de C. Nas versões
 MPI, A e B começam no processo 0 e C termina nele: o tempo inclui distribuir os dados, calcular e reunir
@@ -134,7 +159,7 @@ sbatch --export=ALL,SIZES=10000,REPS=0 --time=03:00:00 scripts/slurm/seq.slurm
 export VERSIONS=ia SIZES="1000 5000 10000" REPS=5
 CORES_LIST="1 2 4 10 20" sbatch --nodes=1 --time=03:00:00 scripts/slurm/mpi.slurm
 CORES_LIST="20 40"       sbatch --nodes=2 --time=01:00:00 scripts/slurm/mpi.slurm
-# De novo com VERSIONS=opt, para a otimizada
+# De novo com VERSIONS=opt, para a otimizada, e com VERSIONS=hybrid, para a híbrida
 
 python3 scripts/summarize.py results/raw/*/*/runs.csv > results/summary.csv
 ```

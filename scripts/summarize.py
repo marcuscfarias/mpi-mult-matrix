@@ -7,7 +7,11 @@ Only the runs without VTune (timing) count, and the official time is multiply_s.
 Speedup is relative to the mean of the sequential version with the same n and the
 same optimization flags, and is left empty when that reference is not among the
 files. The optimized version has flags of its own: its reference is the sequential
-version with REFERENCE_OPT. The MPI versions also get the mean of each phase.
+version with REFERENCE_OPT, and so is that of the hybrid one. The MPI versions also
+get the mean of each phase.
+
+"cores" is the total, processes x threads. Files recorded before the hybrid version
+have no "threads" column: all their programs had one thread per process.
 """
 import csv
 import statistics
@@ -16,14 +20,14 @@ from collections import defaultdict
 
 REFERENCE = "seq"
 REFERENCE_OPT = "-O2"
-VERSIONS_WITH_OWN_FLAGS = {"opt"}
+VERSIONS_WITH_OWN_FLAGS = {"opt", "hybrid"}
 OFFICIAL = "timing"
 OFFICIAL_TIME = "multiply_s"
 PHASES = ["distribute_s", "compute_s", "compute_min_s", "gather_s"]
 MIN_RUNS = 5
 MAX_CV_PCT = 5.0
 
-FIELDS = ["version", "opt", "n", "cores", "nodes", "runs", "mean_s", "stdev_s",
+FIELDS = ["version", "opt", "n", "cores", "nodes", "threads", "runs", "mean_s", "stdev_s",
           "cv_pct", "read_s", "total_s", "speedup", "efficiency", *PHASES]
 
 
@@ -35,7 +39,8 @@ def read_runs(paths):
             for row in csv.DictReader(file):
                 if row["analysis"] == OFFICIAL:
                     key = (row["version"], row["opt"], int(row["n"]),
-                           int(row["cores"]), int(row["nodes"]))
+                           int(row["cores"]), int(row["nodes"]),
+                           int(row.get("threads") or 1))
                     groups[key].append(row)
     return groups
 
@@ -53,10 +58,10 @@ def phase_mean(runs, phase):
 
 def summarize(groups):
     reference = {(opt, n): mean_of(runs, OFFICIAL_TIME)
-                 for (version, opt, n, _, _), runs in groups.items()
+                 for (version, opt, n, *_), runs in groups.items()
                  if version == REFERENCE}
     for key in sorted(groups):
-        version, opt, n, cores, nodes = key
+        version, opt, n, cores, nodes, threads = key
         runs = groups[key]
         mean = mean_of(runs, OFFICIAL_TIME)
         # Sample standard deviation: the runs are a sample of the possible ones.
@@ -67,6 +72,7 @@ def summarize(groups):
         speedup = None if reference_mean is None else reference_mean / mean
         yield {
             "version": version, "opt": opt, "n": n, "cores": cores, "nodes": nodes,
+            "threads": threads,
             "runs": len(runs), "mean_s": mean, "stdev_s": stdev,
             "cv_pct": None if stdev is None else 100 * stdev / mean,
             "read_s": mean_of(runs, "read_s"),
@@ -78,7 +84,8 @@ def summarize(groups):
 
 
 def warn(row):
-    label = f"{row['version']} n={row['n']} cores={row['cores']} nodes={row['nodes']}"
+    label = (f"{row['version']} n={row['n']} cores={row['cores']} "
+             f"nodes={row['nodes']} threads={row['threads']}")
     if row["runs"] < MIN_RUNS:
         print(f"warning: {label}: only {row['runs']} of {MIN_RUNS} runs", file=sys.stderr)
     if row["cv_pct"] is not None and row["cv_pct"] > MAX_CV_PCT:

@@ -9,11 +9,36 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _OPENMP
+#include <omp.h>
+#endif
+
 #define PRINT_FLAG "--print"
 
 typedef struct {
     double distribute_max, compute_max, compute_min, gather_max;
 } PhaseSummary;
+
+/*
+ * Only the hybrid version is compiled with OpenMP, and so only it asks for thread
+ * support: the programs of the other versions stay as they were measured.
+ *
+ * FUNNELED: there are threads, but only the one that enters MPI here makes MPI calls.
+ */
+static void enter_mpi(int *argc, char ***argv)
+{
+#ifdef _OPENMP
+    int provided;
+
+    MPI_Init_thread(argc, argv, MPI_THREAD_FUNNELED, &provided);
+    if (provided < MPI_THREAD_FUNNELED) {
+        fprintf(stderr, "error: this MPI does not support MPI_THREAD_FUNNELED\n");
+        MPI_Abort(MPI_COMM_WORLD, EXIT_FAILURE);
+    }
+#else
+    MPI_Init(argc, argv);
+#endif
+}
 
 static int read_input(const char *name, Matrix *m)
 {
@@ -120,6 +145,10 @@ static int run(const char *a_name, const char *b_name, int print, int rank)
         printf(" distribute_s=%.6f compute_s=%.6f compute_min_s=%.6f gather_s=%.6f\n",
                phases.distribute_max, phases.compute_max, phases.compute_min,
                phases.gather_max);
+#ifdef _OPENMP
+        /* What the process really uses, for the scripts to compare with the request. */
+        printf("threads=%d\n", omp_get_max_threads());
+#endif
         if (print)
             matrix_print(&C, INT_MAX);
     }
@@ -147,7 +176,7 @@ int main(int argc, char *argv[])
      * to N-1: it is what makes equal programs play different roles. */
     int rank;
 
-    MPI_Init(&argc, &argv);
+    enter_mpi(&argc, &argv);
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
 
     /* 2. READ THE ARGUMENTS

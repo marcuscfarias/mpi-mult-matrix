@@ -13,6 +13,9 @@
 #
 # It knows nothing about the version being measured, which is described by:
 #   VERSION  CORES  NODES  OPT   labels copied to runs.csv
+#   THREADS                      threads per process, 1 if not given; CORES is the
+#                                total, processes x threads. Must agree with the
+#                                threads= printed by the program, if it prints one
 #   KERNEL                       function whose CPU time is reported
 #   OUT_DIR                      receives runs.csv and the exported reports
 #   VTUNE_DIR                    receives the raw results (large; use a local disk)
@@ -21,7 +24,7 @@
 set -euo pipefail
 
 readonly SAMPLING_MS=10   # the same for every size, so that overhead is comparable
-readonly HEADER=version,n,cores,nodes,rep,analysis,opt,read_s,multiply_s,total_s,elapsed_s,kernel_cpu_s,cpi,memory_bound_pct,cache_bound_pct,dram_avg_gbs,dram_package_avg_gbs,distribute_s,compute_s,compute_min_s,gather_s,checksum
+readonly HEADER=version,n,cores,nodes,threads,rep,analysis,opt,read_s,multiply_s,total_s,elapsed_s,kernel_cpu_s,cpi,memory_bound_pct,cache_bound_pct,dram_avg_gbs,dram_package_avg_gbs,distribute_s,compute_s,compute_min_s,gather_s,checksum
 readonly PHASES=(distribute_s compute_s compute_min_s gather_s)
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -29,6 +32,8 @@ die() { echo "error: $*" >&2; exit 1; }
 [ $# -ge 4 ] || die "usage: collect.sh <timing|hotspots|hpc-performance> <n> <rep> <command> [args...]"
 : "${VERSION:?}" "${CORES:?}" "${NODES:?}" "${OPT:?}" "${KERNEL:?}"
 : "${OUT_DIR:?}" "${VTUNE_DIR:?}" "${EXPECTED_CHECKSUM?}"
+
+THREADS=${THREADS:-1}
 
 analysis=$1 n=$2 rep=$3
 shift 3
@@ -40,7 +45,9 @@ case $analysis in
     *)               die "unknown analysis '$analysis'" ;;
 esac
 
-name=${VERSION}_n${n}_c${CORES}_N${NODES}_${analysis}_r${rep}
+layout=c${CORES}_N${NODES}
+[ "$THREADS" -eq 1 ] || layout+=_t$THREADS
+name=${VERSION}_n${n}_${layout}_${analysis}_r${rep}
 result=$VTUNE_DIR/$name
 report=$OUT_DIR/$name
 
@@ -118,6 +125,10 @@ fi
 checksum=$(program_value checksum)
 [ "$checksum" = "${EXPECTED_CHECKSUM:-$checksum}" ] ||
     die "$name: checksum '$checksum' differs from the expected '$EXPECTED_CHECKSUM'"
+# A lost OMP_NUM_THREADS would give right results, but with the wrong number of cores.
+threads=$(optional_program_value threads)
+[ "${threads:-1}" = "$THREADS" ] ||
+    die "$name: the program used ${threads:-1} thread(s) per process, not $THREADS"
 read_s=$(program_value read_s)
 multiply_s=$(program_value multiply_s)
 total_s=$(program_value total_s)
@@ -147,5 +158,5 @@ case $analysis in
 esac
 
 [ -f "$OUT_DIR/runs.csv" ] || echo "$HEADER" > "$OUT_DIR/runs.csv"
-echo "$VERSION,$n,$CORES,$NODES,$rep,$analysis,$OPT,$read_s,$multiply_s,$total_s,$elapsed,$kernel_cpu,$cpi,$memory_bound,$cache_bound,$dram,$dram_package,$phases$checksum" \
+echo "$VERSION,$n,$CORES,$NODES,$THREADS,$rep,$analysis,$OPT,$read_s,$multiply_s,$total_s,$elapsed,$kernel_cpu,$cpi,$memory_bound,$cache_bound,$dram,$dram_package,$phases$checksum" \
     | tee -a "$OUT_DIR/runs.csv"
