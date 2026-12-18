@@ -1,0 +1,8 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Memory Bound(%),Memory Bound:L1 Bound(%),Memory Bound:DRAM Bound,Memory Bound:Store Bound(%),NUMA: % of Remote Accesses(%),Instructions Retired,CPI Rate,Average CPU Frequency
+[Unknown source file],[Unknown],0.810939,0.810939,0.180209,0.630730,0.0,0.0,0.0,0.0,0.0,68.0,41.0,N/A with HT on,0.0,0.0,2438000000,0.981132,2949668463.604938
+avx2intrin.h,562,0.070081,0.070081,0.0,0.070081,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,184000000,1.000000,2625529072.000000
+avx2intrin.h,121,0.050058,0.050058,0.0,0.050058,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,N/A with HT on,0.0,0.0,138000000,0.500000,1378402762.800000
+kernel_opt.c,46,0.010012,0.010012,0.0,0.010012,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,0.0,0.0
+avxintrin.h,935,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,92000000,0.250000,
+kernel_opt.c,56,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,N/A with HT on,0.0,0.0,0,,
+matrix.c,78,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,N/A with HT on,0.0,0.0,23000000,0.0,0.0

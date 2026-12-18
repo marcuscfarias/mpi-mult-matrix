@@ -24,8 +24,10 @@ OPENMP_LDFLAGS = -static
 # Fixed so that clean behaves the same from cmd, PowerShell and Git Bash
 SHELL = cmd.exe
 remove = del /Q $(subst /,\,$(1)) 2>nul
+make-dir = if not exist $(1) mkdir $(1)
 else
 remove = rm -f $(1)
+make-dir = mkdir -p $(1)
 endif
 
 MATRIX = src/common/matrix.c src/common/matrix.h
@@ -51,6 +53,12 @@ TESTS = bin/test_matrix$(EXE) bin/test_matmul$(EXE) bin/test_kernel_ia$(EXE) \
 all: $(PROGRAMS) $(TOOLS)
 
 mpi: $(MPI_PROGRAMS)
+
+bin data:
+	$(call make-dir,$@)
+
+$(PROGRAMS) $(MPI_PROGRAMS) $(TOOLS) $(TESTS): | bin
+$(TOOLS): | data
 
 bin/matmul_seq$(EXE): src/seq/main_seq.c src/common/timer.h $(SEQ) $(MATRIX)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)

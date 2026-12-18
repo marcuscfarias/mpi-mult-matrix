@@ -1,0 +1,74 @@
+vtune: Warning: Due to hardware limitations some of the metrics will not be available on this platform when Intel Hyper-Threading Technology is on. Consider disabling the Hyper-Threading option in the BIOS before running the analysis.
+vtune: Warning: Vectorization analysis is limited for this platform. Only metrics based on binary static analysis such as vector instruction set will be available.
+vtune: Warning: To profile kernel modules during the session, make sure they are available in the /lib/modules/kernel_version/ location.
+vtune: Peak bandwidth measurement started.
+vtune: Peak bandwidth measurement finished.
+vtune: Collection started. To stop the collection, either press CTRL-C or enter from another console window: vtune -r /scratch/mfarias/mpi-mult-matrix/845964/vtune/opt_n10000_c40_N2_hpc-performance_r1 -command stop.
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: hype2
+--------------------------------------------------------------------------
+[hype2:2394574] 39 more processes have sent help message help-mpi-btl-openib.txt / no active ports found
+[hype2:2394574] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+vtune: Collection stopped.
+vtune: Using result path `/scratch/mfarias/mpi-mult-matrix/845964/vtune/opt_n10000_c40_N2_hpc-performance_r1'
+vtune: Executing actions  0 %                                                  vtune: Executing actions  0 % Finalizing results                               vtune: Executing actions  0 % Finalizing the result                            vtune: Executing actions  0 % Clearing the database                            vtune: Executing actions 14 % Clearing the database                            vtune: Executing actions 14 % Loading raw data to the database                 vtune: Executing actions 14 % Loading 'systemcollector-2394554-hype2.sc' file  vtune: Executing actions 25 % Loading 'systemcollector-2394554-hype2.sc' file  vtune: Executing actions 25 % Loading '2394574.perf' file                      vtune: Executing actions 25 % Loading '2394574.stat.perf' file                 vtune: Executing actions 25 % Updating precomputed scalar metrics              vtune: Executing actions 28 % Updating precomputed scalar metrics              vtune: Executing actions 28 % Processing profile metrics and debug information vtune: Executing actions 39 % Processing profile metrics and debug information vtune: Executing actions 39 % Setting data model parameters                    vtune: Executing actions 39 % Resolving module symbols                         vtune: Executing actions 39 % Resolving information for `mca_osc_ucx.so'       vtune: Executing actions 39 % Resolving information for `ib_uverbs.ko'         vtune: Executing actions 39 % Resolving information for `libibverbs.so.1.14.44.vtune: Executing actions 39 % Resolving information for `igb.ko'               
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_osc_ucx.so'.
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/drivers/infiniband/core/ib_uverbs.ko'.
+vtune: Executing actions 39 % Resolving information for `libmpi.so.40.30.4'    vtune: Executing actions 39 % Resolving information for `libc.so.6'            
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libibverbs.so.1.14.44.0'.
+vtune: Executing actions 39 % Resolving information for `[vdso]'               
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/drivers/net/ethernet/intel/igb/igb.ko'.
+vtune: Executing actions 39 % Resolving information for `libucp.so.0.0.0'      
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libmpi.so.40.30.4'.
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libucp.so.0.0.0'.
+vtune: Executing actions 39 % Resolving information for `libmlx5.so.1.24.44.0' 
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libmlx5.so.1.24.44.0'.
+vtune: Executing actions 39 % Resolving information for `matmul_opt'           vtune: Executing actions 39 % Resolving information for `nf_defrag_ipv4.ko'    
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko'.
+vtune: Executing actions 40 % Resolving information for `nf_defrag_ipv4.ko'    vtune: Executing actions 40 % Resolving information for `libucs.so.0.0.0'      
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libucs.so.0.0.0'.
+vtune: Executing actions 40 % Resolving information for `mlx5_core.ko'         
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko'.
+vtune: Executing actions 40 % Resolving information for `nf_tables.ko'         vtune: Executing actions 40 % Resolving information for `nf_nat.ko'            
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/netfilter/nf_tables.ko'.
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/netfilter/nf_nat.ko'.
+vtune: Executing actions 40 % Resolving information for `libudev.so.1.7.5'     
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libudev.so.1.7.5'.
+vtune: Executing actions 41 % Resolving information for `libudev.so.1.7.5'     vtune: Executing actions 41 % Resolving information for `mca_mtl_ofi.so'       vtune: Executing actions 41 % Resolving information for `kvm.ko'               
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_mtl_ofi.so'.
+vtune: Executing actions 41 % Resolving information for `nf_conntrack.ko'      
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/netfilter/nf_conntrack.ko'.
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/arch/x86/kvm/kvm.ko'.
+vtune: Executing actions 41 % Resolving information for `libpmix.so.2.6.2'     vtune: Executing actions 42 % Resolving information for `libpmix.so.2.6.2'     vtune: Executing actions 42 % Resolving information for `ld-linux-x86-64.so.2' 
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.6.2'.
+vtune: Executing actions 42 % Resolving information for `libopen-pal.so.40.30.2
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.2'.
+vtune: Executing actions 42 % Resolving information for `nft_compat.ko'        
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/netfilter/nft_compat.ko'.
+vtune: Executing actions 42 % Resolving information for `vmlinux'              vtune: Executing actions 42 % Resolving information for `ext4.ko'              
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/fs/ext4/ext4.ko'.
+vtune: Executing actions 42 % Resolving information for `mlx5_ib.ko'           
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/drivers/infiniband/hw/mlx5/mlx5_ib.ko'.
+vtune: Executing actions 42 % Resolving information for `libfabric.so.1.20.0'  
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libfabric.so.1.20.0'.
+vtune: Executing actions 43 % Resolving information for `libfabric.so.1.20.0'  vtune: Executing actions 43 % Resolving information for `libevent_core-2.1.so.7vtune: Executing actions 43 % Resolving information for `libevent_pthreads-2.1.
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1'.
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libevent_pthreads-2.1.so.7.0.1'.
+vtune: Executing actions 43 % Resolving information for `libnl-3.so.200.26.0'  
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libnl-3.so.200.26.0'.
+vtune: Executing actions 43 % Resolving information for `xt_conntrack.ko'      
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/net/netfilter/xt_conntrack.ko'.
+vtune: Warning: Cannot locate debugging information for the Linux kernel. Source-level analysis will not be possible. Function-level analysis will be limited to kernel symbol tables. See the Enabling Linux Kernel Analysis topic in the product online help for instructions.
+vtune: Executing actions 43 % Resolving information for `libpciaccess.so.0.11.1
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/libpciaccess.so.0.11.1'.
+vtune: Executing actions 44 % Resolving information for `libpciaccess.so.0.11.1vtune: Executing actions 44 % Resolving information for `ib_core.ko'           
+vtune: Warning: Cannot locate debugging information for file `/lib/modules/6.1.0-45-amd64/kernel/drivers/infiniband/core/ib_core.ko'.
+vtune: Executing actions 44 % Resolving information for `mca_pml_cm.so'        
+vtune: Warning: Cannot locate debugging information for file `/usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pml_cm.so'.
+vtune: Executing actions 45 % Resolving information for `mca_pml_cm.so'        vtune: Executing actions 45 % Resolving bottom user stack information          vtune: Executing actions 46 % Resolving bottom user stack information          vtune: Executing actions 47 % Resolving bottom user stack information          vtune: Executing actions 47 % Resolving thread name information                vtune: Executing actions 48 % Resolving thread name information                vtune: Executing actions 48 % Resolving call target names for dynamic code     vtune: Executing actions 50 % Resolving call target names for dynamic code     vtune: Executing actions 50 % Resolving interrupt name information             vtune: Executing actions 53 % Resolving interrupt name information             vtune: Executing actions 53 % Processing profile metrics and debug information vtune: Executing actions 54 % Processing profile metrics and debug information vtune: Executing actions 55 % Processing profile metrics and debug information vtune: Executing actions 56 % Processing profile metrics and debug information vtune: Executing actions 57 % Processing profile metrics and debug information vtune: Executing actions 58 % Processing profile metrics and debug information vtune: Executing actions 60 % Processing profile metrics and debug information vtune: Executing actions 62 % Processing profile metrics and debug information vtune: Executing actions 63 % Processing profile metrics and debug information vtune: Executing actions 63 % Preparing output tree                            vtune: Executing actions 63 % Parsing columns in input tree                    vtune: Executing actions 64 % Parsing columns in input tree                    vtune: Executing actions 64 % Creating top-level columns                       vtune: Executing actions 65 % Creating top-level columns                       vtune: Executing actions 65 % Creating top-level rows                          vtune: Executing actions 67 % Creating top-level rows                          vtune: Executing actions 67 % Preparing output tree                            vtune: Executing actions 67 % Parsing columns in input tree                    vtune: Executing actions 67 % Creating top-level columns                       vtune: Executing actions 69 % Creating top-level columns                       vtune: Executing actions 69 % Creating top-level rows                          vtune: Executing actions 70 % Creating top-level rows                          vtune: Executing actions 70 % Setting data model parameters                    vtune: Executing actions 71 % Setting data model parameters                    vtune: Executing actions 71 % Precomputing frequently used data                vtune: Executing actions 71 % Precomputing frequently used data                vtune: Executing actions 72 % Precomputing frequently used data                vtune: Executing actions 73 % Precomputing frequently used data                vtune: Executing actions 74 % Precomputing frequently used data                vtune: Executing actions 75 % Precomputing frequently used data                vtune: Executing actions 77 % Precomputing frequently used data                vtune: Executing actions 78 % Precomputing frequently used data                vtune: Executing actions 79 % Precomputing frequently used data                vtune: Executing actions 80 % Precomputing frequently used data                vtune: Executing actions 81 % Precomputing frequently used data                vtune: Executing actions 82 % Precomputing frequently used data                vtune: Executing actions 83 % Precomputing frequently used data                vtune: Executing actions 83 % Updating precomputed scalar metrics              vtune: Executing actions 85 % Updating precomputed scalar metrics              vtune: Executing actions 85 % Discarding redundant overtime data               vtune: Executing actions 89 % Discarding redundant overtime data               vtune: Executing actions 89 % Saving the result                                vtune: Executing actions 92 % Saving the result                                vtune: Executing actions 96 % Saving the result                                vtune: Executing actions 100 % Saving the result                               vtune: Executing actions 100 % done                                            

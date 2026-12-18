@@ -1,0 +1,2 @@
+m=1000 n=1000 p=1000 checksum=32a27e1ad4194d62 read_s=0.009532 multiply_s=0.121592 total_s=0.132498 distribute_s=0.108144 compute_s=0.004305 compute_min_s=0.003344 gather_s=0.098208
+threads=10

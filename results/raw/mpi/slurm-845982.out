@@ -1,0 +1,48 @@
+gcc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O2 -o bin/matgen src/tools/matgen.c src/common/matrix.c
+mpicc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O2 -Isrc/mpi -Isrc/ia -o bin/matmul_ia src/mpi/main_mpi.c src/ia/algorithm_ia.c src/ia/kernel_ia.c src/common/matrix.c
+mpicc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O3 -march=haswell -Isrc/mpi -Isrc/opt -o bin/matmul_opt src/mpi/main_mpi.c src/opt/algorithm_opt.c src/opt/kernel_opt.c src/common/matrix.c
+mpicc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O3 -march=haswell -fopenmp -Isrc/mpi -Isrc/hybrid -Isrc/opt -o bin/matmul_hybrid src/mpi/main_mpi.c src/hybrid/algorithm_hybrid.c src/hybrid/kernel_hybrid.c src/opt/kernel_opt.c src/common/matrix.c
+data/A20000.bin: 20000 x 20000, seed 4172567045
+data/B20000.bin: 20000 x 20000, seed 2577147658
+[2026-12-17 14:12:39] timing ia n=20000 cores=20 threads=1 rep=1
+ia,20000,20,1,1,1,timing,-O2,1.303046,140.335065,142.290069,,,,,,,,3.770545,136.007845,135.366730,1.402628,53cccef5d5da45da
+[2026-12-17 14:15:04] warning: n=20000 has no sequential result; the next runs must repeat this checksum
+[2026-12-17 14:15:04] timing opt n=20000 cores=20 threads=1 rep=1
+opt,20000,20,1,1,1,timing,-O3 -march=haswell,1.521095,61.901900,64.072362,,,,,,,,3.747689,57.526824,54.645428,3.734686,53cccef5d5da45da
+[2026-12-17 14:16:10] timing hybrid n=20000 cores=20 threads=20 rep=1
+hybrid,20000,20,1,20,1,timing,-O3 -march=haswell -fopenmp,1.443345,58.518484,60.549930,,,,,,,,0.000030,58.518408,58.518408,0.000007,53cccef5d5da45da
+[2026-12-17 14:17:14] timing hybrid n=20000 cores=20 threads=10 rep=1
+hybrid,20000,20,1,10,1,timing,-O3 -march=haswell -fopenmp,1.279794,59.766314,61.625556,,,,,,,,1.095695,58.303895,55.127622,3.542925,53cccef5d5da45da
+[2026-12-17 14:18:18] timing ia n=20000 cores=20 threads=1 rep=2
+ia,20000,20,1,1,2,timing,-O2,1.273222,140.216454,142.138743,,,,,,,,3.760652,135.844821,135.211911,1.356596,53cccef5d5da45da
+[2026-12-17 14:20:43] timing opt n=20000 cores=20 threads=1 rep=2
+opt,20000,20,1,1,2,timing,-O3 -march=haswell,1.273924,63.300804,65.222202,,,,,,,,3.767047,58.869970,56.033030,3.745745,53cccef5d5da45da
+[2026-12-17 14:21:50] timing hybrid n=20000 cores=20 threads=20 rep=2
+hybrid,20000,20,1,20,2,timing,-O3 -march=haswell -fopenmp,1.423038,58.200515,60.217247,,,,,,,,0.000029,58.200439,58.200439,0.000007,53cccef5d5da45da
+[2026-12-17 14:22:53] timing hybrid n=20000 cores=20 threads=10 rep=2
+hybrid,20000,20,1,10,2,timing,-O3 -march=haswell -fopenmp,1.263162,59.592859,61.423492,,,,,,,,1.096749,58.128740,55.747736,2.748364,53cccef5d5da45da
+[2026-12-17 14:23:57] timing ia n=20000 cores=20 threads=1 rep=3
+ia,20000,20,1,1,3,timing,-O2,1.289323,140.305071,142.244767,,,,,,,,3.768472,136.012618,135.312876,1.518022,53cccef5d5da45da
+[2026-12-17 14:26:22] timing opt n=20000 cores=20 threads=1 rep=3
+opt,20000,20,1,1,3,timing,-O3 -march=haswell,1.276958,63.227632,65.151501,,,,,,,,3.776254,58.785658,55.936523,3.749594,53cccef5d5da45da
+[2026-12-17 14:27:30] timing hybrid n=20000 cores=20 threads=20 rep=3
+hybrid,20000,20,1,20,3,timing,-O3 -march=haswell -fopenmp,1.418455,58.461797,60.469117,,,,,,,,0.000017,58.461713,58.461713,0.000007,53cccef5d5da45da
+[2026-12-17 14:28:33] timing hybrid n=20000 cores=20 threads=10 rep=3
+hybrid,20000,20,1,10,3,timing,-O3 -march=haswell -fopenmp,1.263242,59.657721,61.488716,,,,,,,,1.094622,58.196970,55.484488,3.078600,53cccef5d5da45da
+[2026-12-17 14:29:37] timing ia n=20000 cores=20 threads=1 rep=4
+ia,20000,20,1,1,4,timing,-O2,1.272981,140.260711,142.180429,,,,,,,,3.747674,135.899607,135.202092,1.307708,53cccef5d5da45da
+[2026-12-17 14:32:04] timing opt n=20000 cores=20 threads=1 rep=4
+opt,20000,20,1,1,4,timing,-O3 -march=haswell,1.298972,62.809114,64.763856,,,,,,,,3.769827,58.404090,55.532938,3.735240,53cccef5d5da45da
+[2026-12-17 14:33:13] timing hybrid n=20000 cores=20 threads=20 rep=4
+hybrid,20000,20,1,20,4,timing,-O3 -march=haswell -fopenmp,1.414218,58.167129,60.167480,,,,,,,,0.000018,58.167061,58.167061,0.000007,53cccef5d5da45da
+[2026-12-17 14:34:16] timing hybrid n=20000 cores=20 threads=10 rep=4
+hybrid,20000,20,1,10,4,timing,-O3 -march=haswell -fopenmp,1.265225,59.538334,61.370554,,,,,,,,1.086591,58.084466,55.120179,3.331547,53cccef5d5da45da
+[2026-12-17 14:35:20] timing ia n=20000 cores=20 threads=1 rep=5
+ia,20000,20,1,1,5,timing,-O2,1.273069,140.205671,142.126553,,,,,,,,3.751475,135.827087,135.121232,1.269620,53cccef5d5da45da
+[2026-12-17 14:37:49] timing opt n=20000 cores=20 threads=1 rep=5
+opt,20000,20,1,1,5,timing,-O3 -march=haswell,1.285977,62.769527,64.703848,,,,,,,,3.769514,58.387779,55.583892,3.651965,53cccef5d5da45da
+[2026-12-17 14:38:57] timing hybrid n=20000 cores=20 threads=20 rep=5
+hybrid,20000,20,1,20,5,timing,-O3 -march=haswell -fopenmp,1.423123,58.209674,60.223501,,,,,,,,0.000028,58.209580,58.209580,0.000007,53cccef5d5da45da
+[2026-12-17 14:40:00] timing hybrid n=20000 cores=20 threads=10 rep=5
+hybrid,20000,20,1,10,5,timing,-O3 -march=haswell -fopenmp,1.263607,59.810580,61.642205,,,,,,,,1.099837,58.342109,55.859385,2.851350,53cccef5d5da45da
+[2026-12-17 14:41:05] done: /home/users/mfarias/mpi-mult-matrix-3nodes/results/raw/mpi/845982

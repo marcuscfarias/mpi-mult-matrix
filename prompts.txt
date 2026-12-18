@@ -44,3 +44,6 @@ Where would be our gain with this hybrid approach?
 
 7. 
 Generate the code for hybrid approach, do not run the tests yet.
+
+8.
+ok, commit the files and run all the default tests

@@ -1,0 +1,389 @@
+gcc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O2 -o bin/matgen src/tools/matgen.c src/common/matrix.c
+mpicc -std=c11 -gdwarf-4 -fno-omit-frame-pointer -Wall -Wextra -Isrc/common -O3 -march=haswell -fopenmp -Isrc/mpi -Isrc/hybrid -Isrc/opt -o bin/matmul_hybrid src/mpi/main_mpi.c src/hybrid/algorithm_hybrid.c src/hybrid/kernel_hybrid.c src/opt/kernel_opt.c src/common/matrix.c
+data/A1000.bin: 1000 x 1000, seed 710180306
+data/B1000.bin: 1000 x 1000, seed 2512142763
+data/A5000.bin: 5000 x 5000, seed 1733632078
+data/B5000.bin: 5000 x 5000, seed 3486945591
+data/A10000.bin: 10000 x 10000, seed 2557427272
+data/B10000.bin: 10000 x 10000, seed 1830374067
+[2026-12-17 12:59:25] timing hybrid n=1000 cores=1 threads=1 rep=1
+hybrid,1000,1,1,1,1,timing,-O3 -march=haswell -fopenmp,0.005877,0.123880,0.131175,,,,,,,,0.000019,0.123836,0.123836,0.000002,32a27e1ad4194d62
+[2026-12-17 12:59:28] timing hybrid n=1000 cores=2 threads=2 rep=1
+hybrid,1000,2,1,2,1,timing,-O3 -march=haswell -fopenmp,0.007130,0.068067,0.076610,,,,,,,,0.000019,0.068022,0.068022,0.000003,32a27e1ad4194d62
+[2026-12-17 12:59:30] timing hybrid n=1000 cores=2 threads=1 rep=1
+hybrid,1000,2,1,1,1,timing,-O3 -march=haswell -fopenmp,0.006885,0.070054,0.078370,,,,,,,,0.005139,0.063323,0.063154,0.004006,32a27e1ad4194d62
+[2026-12-17 12:59:33] timing hybrid n=1000 cores=4 threads=4 rep=1
+hybrid,1000,4,1,4,1,timing,-O3 -march=haswell -fopenmp,0.006374,0.037759,0.045702,,,,,,,,0.000021,0.037711,0.037711,0.000004,32a27e1ad4194d62
+[2026-12-17 12:59:36] timing hybrid n=1000 cores=4 threads=2 rep=1
+hybrid,1000,4,1,2,1,timing,-O3 -march=haswell -fopenmp,0.006556,0.042747,0.050741,,,,,,,,0.004859,0.037077,0.036796,0.002823,32a27e1ad4194d62
+[2026-12-17 12:59:38] timing hybrid n=1000 cores=10 threads=10 rep=1
+hybrid,1000,10,1,10,1,timing,-O3 -march=haswell -fopenmp,0.006463,0.016894,0.024937,,,,,,,,0.000020,0.016844,0.016844,0.000004,32a27e1ad4194d62
+[2026-12-17 12:59:41] timing hybrid n=1000 cores=10 threads=5 rep=1
+hybrid,1000,10,1,5,1,timing,-O3 -march=haswell -fopenmp,0.006850,0.021700,0.030041,,,,,,,,0.005329,0.016190,0.015308,0.002535,32a27e1ad4194d62
+[2026-12-17 12:59:44] timing hybrid n=1000 cores=20 threads=20 rep=1
+hybrid,1000,20,1,20,1,timing,-O3 -march=haswell -fopenmp,0.006228,0.011392,0.019257,,,,,,,,0.000020,0.011348,0.011348,0.000003,32a27e1ad4194d62
+[2026-12-17 12:59:46] timing hybrid n=1000 cores=20 threads=10 rep=1
+hybrid,1000,20,1,10,1,timing,-O3 -march=haswell -fopenmp,0.007089,0.017688,0.026113,,,,,,,,0.006078,0.010486,0.009500,0.003388,32a27e1ad4194d62
+[2026-12-17 12:59:57] timing hybrid n=5000 cores=1 threads=1 rep=1
+hybrid,5000,1,1,1,1,timing,-O3 -march=haswell -fopenmp,0.115330,15.791747,15.942949,,,,,,,,0.000027,15.791676,15.791676,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:00:15] timing hybrid n=5000 cores=2 threads=2 rep=1
+hybrid,5000,2,1,2,1,timing,-O3 -march=haswell -fopenmp,0.124333,7.925813,8.086361,,,,,,,,0.000028,7.925745,7.925745,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:00:26] timing hybrid n=5000 cores=2 threads=1 rep=1
+hybrid,5000,2,1,1,1,timing,-O3 -march=haswell -fopenmp,0.114201,8.017190,8.167433,,,,,,,,0.065737,7.929556,7.922862,0.029078,0c0be0c8f0baafcc
+[2026-12-17 13:00:37] timing hybrid n=5000 cores=4 threads=4 rep=1
+hybrid,5000,4,1,4,1,timing,-O3 -march=haswell -fopenmp,0.113391,4.228268,4.378195,,,,,,,,0.000031,4.228193,4.228193,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:00:44] timing hybrid n=5000 cores=4 threads=2 rep=1
+hybrid,5000,4,1,2,1,timing,-O3 -march=haswell -fopenmp,0.112272,4.326106,4.474246,,,,,,,,0.066903,4.238155,4.231999,0.026525,0c0be0c8f0baafcc
+[2026-12-17 13:00:51] timing hybrid n=5000 cores=10 threads=10 rep=1
+hybrid,5000,10,1,10,1,timing,-O3 -march=haswell -fopenmp,0.113625,1.716138,1.866417,,,,,,,,0.000032,1.716061,1.716061,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:00:55] timing hybrid n=5000 cores=10 threads=5 rep=1
+hybrid,5000,10,1,5,1,timing,-O3 -march=haswell -fopenmp,0.112417,1.797020,1.945319,,,,,,,,0.065441,1.709827,1.709068,0.023194,0c0be0c8f0baafcc
+[2026-12-17 13:01:00] timing hybrid n=5000 cores=20 threads=20 rep=1
+hybrid,5000,20,1,20,1,timing,-O3 -march=haswell -fopenmp,0.115677,0.813484,0.965373,,,,,,,,0.000028,0.813410,0.813410,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:01:08] timing hybrid n=5000 cores=20 threads=10 rep=1
+hybrid,5000,20,1,10,1,timing,-O3 -march=haswell -fopenmp,0.111473,0.902336,1.049366,,,,,,,,0.073897,0.805572,0.805033,0.023182,0c0be0c8f0baafcc
+[2026-12-17 13:01:12] timing hybrid n=10000 cores=1 threads=1 rep=1
+hybrid,10000,1,1,1,1,timing,-O3 -march=haswell -fopenmp,0.382141,127.362060,127.895275,,,,,,,,0.000027,127.361990,127.361990,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:03:22] timing hybrid n=10000 cores=2 threads=2 rep=1
+hybrid,10000,2,1,2,1,timing,-O3 -march=haswell -fopenmp,0.422163,64.074796,64.640759,,,,,,,,0.000026,64.074725,64.074725,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:04:30] timing hybrid n=10000 cores=2 threads=1 rep=1
+hybrid,10000,2,1,1,1,timing,-O3 -march=haswell -fopenmp,0.384458,64.192452,64.720776,,,,,,,,0.248236,63.860565,63.707432,0.236149,9ceee8e9f35b12f8
+[2026-12-17 13:05:37] timing hybrid n=10000 cores=4 threads=4 rep=1
+hybrid,10000,4,1,4,1,timing,-O3 -march=haswell -fopenmp,0.374408,34.066627,34.584862,,,,,,,,0.000027,34.066539,34.066539,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:06:14] timing hybrid n=10000 cores=4 threads=2 rep=1
+hybrid,10000,4,1,2,1,timing,-O3 -march=haswell -fopenmp,0.375923,34.457585,34.977219,,,,,,,,0.253031,34.121344,34.046776,0.157331,9ceee8e9f35b12f8
+[2026-12-17 13:06:52] timing hybrid n=10000 cores=10 threads=10 rep=1
+hybrid,10000,10,1,10,1,timing,-O3 -march=haswell -fopenmp,0.374986,13.959229,14.478092,,,,,,,,0.000018,13.959167,13.959167,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:07:09] timing hybrid n=10000 cores=10 threads=5 rep=1
+hybrid,10000,10,1,5,1,timing,-O3 -march=haswell -fopenmp,0.375502,14.306814,14.826579,,,,,,,,0.243426,13.979617,13.883369,0.179336,9ceee8e9f35b12f8
+[2026-12-17 13:07:26] timing hybrid n=10000 cores=20 threads=20 rep=1
+hybrid,10000,20,1,20,1,timing,-O3 -march=haswell -fopenmp,0.376452,6.740665,7.263321,,,,,,,,0.000030,6.740592,6.740592,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:07:36] timing hybrid n=10000 cores=20 threads=10 rep=1
+hybrid,10000,20,1,10,1,timing,-O3 -march=haswell -fopenmp,0.347666,7.088536,7.578119,,,,,,,,0.274448,6.721958,6.632711,0.181224,9ceee8e9f35b12f8
+[2026-12-17 13:07:46] timing hybrid n=1000 cores=1 threads=1 rep=2
+hybrid,1000,1,1,1,2,timing,-O3 -march=haswell -fopenmp,0.006407,0.124866,0.132695,,,,,,,,0.000020,0.124823,0.124823,0.000002,32a27e1ad4194d62
+[2026-12-17 13:07:49] timing hybrid n=1000 cores=2 threads=2 rep=2
+hybrid,1000,2,1,2,2,timing,-O3 -march=haswell -fopenmp,0.006578,0.066311,0.074353,,,,,,,,0.000019,0.066266,0.066266,0.000003,32a27e1ad4194d62
+[2026-12-17 13:07:51] timing hybrid n=1000 cores=2 threads=1 rep=2
+hybrid,1000,2,1,1,2,timing,-O3 -march=haswell -fopenmp,0.006876,0.068907,0.077166,,,,,,,,0.005033,0.063418,0.062772,0.002555,32a27e1ad4194d62
+[2026-12-17 13:07:54] timing hybrid n=1000 cores=4 threads=4 rep=2
+hybrid,1000,4,1,4,2,timing,-O3 -march=haswell -fopenmp,0.006255,0.037481,0.045281,,,,,,,,0.000021,0.037436,0.037436,0.000004,32a27e1ad4194d62
+[2026-12-17 13:07:57] timing hybrid n=1000 cores=4 threads=2 rep=2
+hybrid,1000,4,1,2,2,timing,-O3 -march=haswell -fopenmp,0.007082,0.040864,0.049433,,,,,,,,0.005743,0.035159,0.034177,0.002697,32a27e1ad4194d62
+[2026-12-17 13:07:59] timing hybrid n=1000 cores=10 threads=10 rep=2
+hybrid,1000,10,1,10,2,timing,-O3 -march=haswell -fopenmp,0.006675,0.017505,0.025727,,,,,,,,0.000012,0.017463,0.017463,0.000005,32a27e1ad4194d62
+[2026-12-17 13:08:02] timing hybrid n=1000 cores=10 threads=5 rep=2
+hybrid,1000,10,1,5,2,timing,-O3 -march=haswell -fopenmp,0.007002,0.022647,0.031039,,,,,,,,0.005215,0.017066,0.015440,0.002502,32a27e1ad4194d62
+[2026-12-17 13:08:05] timing hybrid n=1000 cores=20 threads=20 rep=2
+hybrid,1000,20,1,20,2,timing,-O3 -march=haswell -fopenmp,0.006614,0.011802,0.019964,,,,,,,,0.000019,0.011756,0.011756,0.000003,32a27e1ad4194d62
+[2026-12-17 13:08:07] timing hybrid n=1000 cores=20 threads=10 rep=2
+hybrid,1000,20,1,10,2,timing,-O3 -march=haswell -fopenmp,0.007297,0.016790,0.025423,,,,,,,,0.005697,0.010074,0.009394,0.002842,32a27e1ad4194d62
+[2026-12-17 13:08:10] timing hybrid n=5000 cores=1 threads=1 rep=2
+hybrid,5000,1,1,1,2,timing,-O3 -march=haswell -fopenmp,0.095328,15.764270,15.895492,,,,,,,,0.000027,15.764198,15.764198,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:08:40] timing hybrid n=5000 cores=2 threads=2 rep=2
+hybrid,5000,2,1,2,2,timing,-O3 -march=haswell -fopenmp,0.113747,7.931912,8.081435,,,,,,,,0.000028,7.931836,7.931836,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:08:51] timing hybrid n=5000 cores=2 threads=1 rep=2
+hybrid,5000,2,1,1,2,timing,-O3 -march=haswell -fopenmp,0.113534,8.013303,8.163114,,,,,,,,0.066913,7.925072,7.922673,0.023203,0c0be0c8f0baafcc
+[2026-12-17 13:09:02] timing hybrid n=5000 cores=4 threads=4 rep=2
+hybrid,5000,4,1,4,2,timing,-O3 -march=haswell -fopenmp,0.113403,4.245473,4.394775,,,,,,,,0.000028,4.245400,4.245400,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:09:24] timing hybrid n=5000 cores=4 threads=2 rep=2
+hybrid,5000,4,1,2,2,timing,-O3 -march=haswell -fopenmp,0.112618,4.311292,4.459834,,,,,,,,0.066678,4.222917,4.219229,0.024674,0c0be0c8f0baafcc
+[2026-12-17 13:09:31] timing hybrid n=5000 cores=10 threads=10 rep=2
+hybrid,5000,10,1,10,2,timing,-O3 -march=haswell -fopenmp,0.113233,1.710111,1.859583,,,,,,,,0.000017,1.710046,1.710046,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:09:36] timing hybrid n=5000 cores=10 threads=5 rep=2
+hybrid,5000,10,1,5,2,timing,-O3 -march=haswell -fopenmp,0.112473,1.802093,1.950773,,,,,,,,0.065255,1.715628,1.703598,0.032722,0c0be0c8f0baafcc
+[2026-12-17 13:09:40] timing hybrid n=5000 cores=20 threads=20 rep=2
+hybrid,5000,20,1,20,2,timing,-O3 -march=haswell -fopenmp,0.113038,0.808129,0.957560,,,,,,,,0.000032,0.808046,0.808046,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:09:48] timing hybrid n=5000 cores=20 threads=10 rep=2
+hybrid,5000,20,1,10,2,timing,-O3 -march=haswell -fopenmp,0.111778,0.902362,1.049640,,,,,,,,0.073689,0.805759,0.805521,0.023211,0c0be0c8f0baafcc
+[2026-12-17 13:09:51] timing hybrid n=10000 cores=1 threads=1 rep=2
+hybrid,10000,1,1,1,2,timing,-O3 -march=haswell -fopenmp,0.376776,127.388662,127.909185,,,,,,,,0.000028,127.388589,127.388589,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:12:10] timing hybrid n=10000 cores=2 threads=2 rep=2
+hybrid,10000,2,1,2,2,timing,-O3 -march=haswell -fopenmp,0.370223,63.687171,64.201125,,,,,,,,0.000028,63.687099,63.687099,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:13:17] timing hybrid n=10000 cores=2 threads=1 rep=2
+hybrid,10000,2,1,1,2,timing,-O3 -march=haswell -fopenmp,0.373275,64.038986,64.556118,,,,,,,,0.249336,63.706084,63.569068,0.219917,9ceee8e9f35b12f8
+[2026-12-17 13:14:24] timing hybrid n=10000 cores=4 threads=4 rep=2
+hybrid,10000,4,1,4,2,timing,-O3 -march=haswell -fopenmp,0.377850,34.132708,34.654507,,,,,,,,0.000016,34.132309,34.132309,0.000007,9ceee8e9f35b12f8
+[2026-12-17 13:15:01] timing hybrid n=10000 cores=4 threads=2 rep=2
+hybrid,10000,4,1,2,2,timing,-O3 -march=haswell -fopenmp,0.376185,34.371582,34.893077,,,,,,,,0.251318,34.036906,33.977923,0.141897,9ceee8e9f35b12f8
+[2026-12-17 13:15:38] timing hybrid n=10000 cores=10 threads=10 rep=2
+hybrid,10000,10,1,10,2,timing,-O3 -march=haswell -fopenmp,0.373323,13.946879,14.463932,,,,,,,,0.000027,13.946794,13.946794,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:15:55] timing hybrid n=10000 cores=10 threads=5 rep=2
+hybrid,10000,10,1,5,2,timing,-O3 -march=haswell -fopenmp,0.368204,14.273020,14.784963,,,,,,,,0.243570,13.946712,13.890891,0.137941,9ceee8e9f35b12f8
+[2026-12-17 13:16:13] timing hybrid n=10000 cores=20 threads=20 rep=2
+hybrid,10000,20,1,20,2,timing,-O3 -march=haswell -fopenmp,0.376295,6.749534,7.272015,,,,,,,,0.000016,6.749472,6.749472,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:16:23] timing hybrid n=10000 cores=20 threads=10 rep=2
+hybrid,10000,20,1,10,2,timing,-O3 -march=haswell -fopenmp,0.345623,7.080855,7.568707,,,,,,,,0.276583,6.712322,6.629743,0.174341,9ceee8e9f35b12f8
+[2026-12-17 13:16:34] timing hybrid n=1000 cores=1 threads=1 rep=3
+hybrid,1000,1,1,1,3,timing,-O3 -march=haswell -fopenmp,0.006281,0.124396,0.132095,,,,,,,,0.000012,0.124361,0.124361,0.000002,32a27e1ad4194d62
+[2026-12-17 13:16:52] timing hybrid n=1000 cores=2 threads=2 rep=3
+hybrid,1000,2,1,2,3,timing,-O3 -march=haswell -fopenmp,0.006368,0.068039,0.075823,,,,,,,,0.000013,0.067999,0.067999,0.000003,32a27e1ad4194d62
+[2026-12-17 13:16:55] timing hybrid n=1000 cores=2 threads=1 rep=3
+hybrid,1000,2,1,1,3,timing,-O3 -march=haswell -fopenmp,0.006029,0.068072,0.075464,,,,,,,,0.004416,0.062290,0.062215,0.003232,32a27e1ad4194d62
+[2026-12-17 13:16:58] timing hybrid n=1000 cores=4 threads=4 rep=3
+hybrid,1000,4,1,4,3,timing,-O3 -march=haswell -fopenmp,0.006393,0.037652,0.045604,,,,,,,,0.000020,0.037605,0.037605,0.000005,32a27e1ad4194d62
+[2026-12-17 13:17:00] timing hybrid n=1000 cores=4 threads=2 rep=3
+hybrid,1000,4,1,2,3,timing,-O3 -march=haswell -fopenmp,0.006979,0.041740,0.050164,,,,,,,,0.005336,0.037992,0.034286,0.000812,32a27e1ad4194d62
+[2026-12-17 13:17:03] timing hybrid n=1000 cores=10 threads=10 rep=3
+hybrid,1000,10,1,10,3,timing,-O3 -march=haswell -fopenmp,0.006530,0.017677,0.025798,,,,,,,,0.000020,0.017622,0.017622,0.000007,32a27e1ad4194d62
+[2026-12-17 13:17:06] timing hybrid n=1000 cores=10 threads=5 rep=3
+hybrid,1000,10,1,5,3,timing,-O3 -march=haswell -fopenmp,0.007124,0.022484,0.031086,,,,,,,,0.005622,0.015909,0.015416,0.003257,32a27e1ad4194d62
+[2026-12-17 13:17:08] timing hybrid n=1000 cores=20 threads=20 rep=3
+hybrid,1000,20,1,20,3,timing,-O3 -march=haswell -fopenmp,0.006597,0.011508,0.019653,,,,,,,,0.000021,0.011463,0.011463,0.000003,32a27e1ad4194d62
+[2026-12-17 13:17:11] timing hybrid n=1000 cores=20 threads=10 rep=3
+hybrid,1000,20,1,10,3,timing,-O3 -march=haswell -fopenmp,0.007257,0.017631,0.026249,,,,,,,,0.006305,0.009446,0.009140,0.004703,32a27e1ad4194d62
+[2026-12-17 13:17:15] timing hybrid n=5000 cores=1 threads=1 rep=3
+hybrid,5000,1,1,1,3,timing,-O3 -march=haswell -fopenmp,0.096745,15.775550,15.908172,,,,,,,,0.000027,15.775480,15.775480,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:17:33] timing hybrid n=5000 cores=2 threads=2 rep=3
+hybrid,5000,2,1,2,3,timing,-O3 -march=haswell -fopenmp,0.113358,7.929747,8.078899,,,,,,,,0.000028,7.929672,7.929672,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:17:44] timing hybrid n=5000 cores=2 threads=1 rep=3
+hybrid,5000,2,1,1,3,timing,-O3 -march=haswell -fopenmp,0.110035,8.023736,8.169814,,,,,,,,0.065818,7.936103,7.918901,0.038189,0c0be0c8f0baafcc
+[2026-12-17 13:17:57] timing hybrid n=5000 cores=4 threads=4 rep=3
+hybrid,5000,4,1,4,3,timing,-O3 -march=haswell -fopenmp,0.113574,4.230303,4.379782,,,,,,,,0.000028,4.230222,4.230222,0.000017,0c0be0c8f0baafcc
+[2026-12-17 13:18:04] timing hybrid n=5000 cores=4 threads=2 rep=3
+hybrid,5000,4,1,2,3,timing,-O3 -march=haswell -fopenmp,0.109983,4.332915,4.479167,,,,,,,,0.065865,4.245576,4.237405,0.028937,0c0be0c8f0baafcc
+[2026-12-17 13:18:11] timing hybrid n=5000 cores=10 threads=10 rep=3
+hybrid,5000,10,1,10,3,timing,-O3 -march=haswell -fopenmp,0.113053,1.708326,1.857802,,,,,,,,0.000029,1.708248,1.708248,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:18:16] timing hybrid n=5000 cores=10 threads=5 rep=3
+hybrid,5000,10,1,5,3,timing,-O3 -march=haswell -fopenmp,0.110440,1.801832,1.948162,,,,,,,,0.064864,1.715433,1.702615,0.033212,0c0be0c8f0baafcc
+[2026-12-17 13:18:20] timing hybrid n=5000 cores=20 threads=20 rep=3
+hybrid,5000,20,1,20,3,timing,-O3 -march=haswell -fopenmp,0.113532,0.813243,0.963113,,,,,,,,0.000030,0.813151,0.813151,0.000022,0c0be0c8f0baafcc
+[2026-12-17 13:18:24] timing hybrid n=5000 cores=20 threads=10 rep=3
+hybrid,5000,20,1,10,3,timing,-O3 -march=haswell -fopenmp,0.110600,0.902273,1.048927,,,,,,,,0.073775,0.805630,0.804620,0.023646,0c0be0c8f0baafcc
+[2026-12-17 13:18:27] timing hybrid n=10000 cores=1 threads=1 rep=3
+hybrid,10000,1,1,1,3,timing,-O3 -march=haswell -fopenmp,0.375012,126.604198,127.122926,,,,,,,,0.000016,126.604139,126.604139,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:20:37] timing hybrid n=10000 cores=2 threads=2 rep=3
+hybrid,10000,2,1,2,3,timing,-O3 -march=haswell -fopenmp,0.374292,63.669999,64.188314,,,,,,,,0.000017,63.669927,63.669927,0.000007,9ceee8e9f35b12f8
+[2026-12-17 13:21:44] timing hybrid n=10000 cores=2 threads=1 rep=3
+hybrid,10000,2,1,1,3,timing,-O3 -march=haswell -fopenmp,0.373164,64.148915,64.666888,,,,,,,,0.249249,63.815566,63.701812,0.197192,9ceee8e9f35b12f8
+[2026-12-17 13:22:51] timing hybrid n=10000 cores=4 threads=4 rep=3
+hybrid,10000,4,1,4,3,timing,-O3 -march=haswell -fopenmp,0.375994,34.107881,34.627785,,,,,,,,0.000017,34.107804,34.107804,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:23:29] timing hybrid n=10000 cores=4 threads=2 rep=3
+hybrid,10000,4,1,2,3,timing,-O3 -march=haswell -fopenmp,0.375143,34.470721,34.989700,,,,,,,,0.251312,34.135468,34.048032,0.170944,9ceee8e9f35b12f8
+[2026-12-17 13:24:12] timing hybrid n=10000 cores=10 threads=10 rep=3
+hybrid,10000,10,1,10,3,timing,-O3 -march=haswell -fopenmp,0.376566,13.958417,14.479046,,,,,,,,0.000028,13.958328,13.958328,0.000005,9ceee8e9f35b12f8
+[2026-12-17 13:24:30] timing hybrid n=10000 cores=10 threads=5 rep=3
+hybrid,10000,10,1,5,3,timing,-O3 -march=haswell -fopenmp,0.378466,14.293073,14.823792,,,,,,,,0.245937,13.962771,13.921034,0.125407,9ceee8e9f35b12f8
+[2026-12-17 13:24:52] timing hybrid n=10000 cores=20 threads=20 rep=3
+hybrid,10000,20,1,20,3,timing,-O3 -march=haswell -fopenmp,0.376171,6.730762,7.252971,,,,,,,,0.000017,6.730697,6.730697,0.000011,9ceee8e9f35b12f8
+[2026-12-17 13:25:02] timing hybrid n=10000 cores=20 threads=10 rep=3
+hybrid,10000,20,1,10,3,timing,-O3 -march=haswell -fopenmp,0.341839,7.074584,7.558379,,,,,,,,0.272667,6.710252,6.625480,0.176250,9ceee8e9f35b12f8
+[2026-12-17 13:25:12] timing hybrid n=1000 cores=1 threads=1 rep=4
+hybrid,1000,1,1,1,4,timing,-O3 -march=haswell -fopenmp,0.006324,0.124224,0.131975,,,,,,,,0.000019,0.124182,0.124182,0.000002,32a27e1ad4194d62
+[2026-12-17 13:25:15] timing hybrid n=1000 cores=2 threads=2 rep=4
+hybrid,1000,2,1,2,4,timing,-O3 -march=haswell -fopenmp,0.006526,0.063749,0.071753,,,,,,,,0.000018,0.063708,0.063708,0.000003,32a27e1ad4194d62
+[2026-12-17 13:25:18] timing hybrid n=1000 cores=2 threads=1 rep=4
+hybrid,1000,2,1,1,4,timing,-O3 -march=haswell -fopenmp,0.006922,0.069937,0.078240,,,,,,,,0.005168,0.063453,0.063347,0.003519,32a27e1ad4194d62
+[2026-12-17 13:25:21] timing hybrid n=1000 cores=4 threads=4 rep=4
+hybrid,1000,4,1,4,4,timing,-O3 -march=haswell -fopenmp,0.006261,0.035817,0.043638,,,,,,,,0.000047,0.035746,0.035746,0.000004,32a27e1ad4194d62
+[2026-12-17 13:25:23] timing hybrid n=1000 cores=4 threads=2 rep=4
+hybrid,1000,4,1,2,4,timing,-O3 -march=haswell -fopenmp,0.007151,0.043308,0.051997,,,,,,,,0.005114,0.036876,0.034777,0.005477,32a27e1ad4194d62
+[2026-12-17 13:25:30] timing hybrid n=1000 cores=10 threads=10 rep=4
+hybrid,1000,10,1,10,4,timing,-O3 -march=haswell -fopenmp,0.006570,0.017791,0.025931,,,,,,,,0.000020,0.017744,0.017744,0.000005,32a27e1ad4194d62
+[2026-12-17 13:25:32] timing hybrid n=1000 cores=10 threads=5 rep=4
+hybrid,1000,10,1,5,4,timing,-O3 -march=haswell -fopenmp,0.006904,0.022990,0.031330,,,,,,,,0.005253,0.016258,0.016009,0.003984,32a27e1ad4194d62
+[2026-12-17 13:25:35] timing hybrid n=1000 cores=20 threads=20 rep=4
+hybrid,1000,20,1,20,4,timing,-O3 -march=haswell -fopenmp,0.006372,0.011090,0.019111,,,,,,,,0.000021,0.011044,0.011044,0.000003,32a27e1ad4194d62
+[2026-12-17 13:25:38] timing hybrid n=1000 cores=20 threads=10 rep=4
+hybrid,1000,20,1,10,4,timing,-O3 -march=haswell -fopenmp,0.007300,0.017168,0.025803,,,,,,,,0.005844,0.010178,0.009689,0.003294,32a27e1ad4194d62
+[2026-12-17 13:25:41] timing hybrid n=5000 cores=1 threads=1 rep=4
+hybrid,5000,1,1,1,4,timing,-O3 -march=haswell -fopenmp,0.113676,15.764796,15.914379,,,,,,,,0.000027,15.764722,15.764722,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:25:59] timing hybrid n=5000 cores=2 threads=2 rep=4
+hybrid,5000,2,1,2,4,timing,-O3 -march=haswell -fopenmp,0.113581,7.933223,8.082601,,,,,,,,0.000029,7.933152,7.933152,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:26:10] timing hybrid n=5000 cores=2 threads=1 rep=4
+hybrid,5000,2,1,1,4,timing,-O3 -march=haswell -fopenmp,0.101567,8.019843,8.157369,,,,,,,,0.063704,7.934746,7.918499,0.036860,0c0be0c8f0baafcc
+[2026-12-17 13:26:21] timing hybrid n=5000 cores=4 threads=4 rep=4
+hybrid,5000,4,1,4,4,timing,-O3 -march=haswell -fopenmp,0.113516,4.236826,4.386287,,,,,,,,0.000028,4.236735,4.236735,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:26:28] timing hybrid n=5000 cores=4 threads=2 rep=4
+hybrid,5000,4,1,2,4,timing,-O3 -march=haswell -fopenmp,0.113459,4.320829,4.470156,,,,,,,,0.067585,4.231843,4.230156,0.022344,0c0be0c8f0baafcc
+[2026-12-17 13:26:35] timing hybrid n=5000 cores=10 threads=10 rep=4
+hybrid,5000,10,1,10,4,timing,-O3 -march=haswell -fopenmp,0.113877,1.719199,1.869404,,,,,,,,0.000028,1.719125,1.719125,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:26:40] timing hybrid n=5000 cores=10 threads=5 rep=4
+hybrid,5000,10,1,5,4,timing,-O3 -march=haswell -fopenmp,0.113376,1.822900,1.972262,,,,,,,,0.067559,1.733766,1.720879,0.033688,0c0be0c8f0baafcc
+[2026-12-17 13:26:44] timing hybrid n=5000 cores=20 threads=20 rep=4
+hybrid,5000,20,1,20,4,timing,-O3 -march=haswell -fopenmp,0.113421,0.836588,0.986269,,,,,,,,0.000030,0.836513,0.836513,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:26:48] timing hybrid n=5000 cores=20 threads=10 rep=4
+hybrid,5000,20,1,10,4,timing,-O3 -march=haswell -fopenmp,0.111385,0.904238,1.050983,,,,,,,,0.074436,0.807135,0.806662,0.023113,0c0be0c8f0baafcc
+[2026-12-17 13:26:52] timing hybrid n=10000 cores=1 threads=1 rep=4
+hybrid,10000,1,1,1,4,timing,-O3 -march=haswell -fopenmp,0.376644,127.444650,127.965128,,,,,,,,0.000016,127.444591,127.444591,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:29:02] timing hybrid n=10000 cores=2 threads=2 rep=4
+hybrid,10000,2,1,2,4,timing,-O3 -march=haswell -fopenmp,0.376562,64.019350,64.539695,,,,,,,,0.000015,64.019289,64.019289,0.000007,9ceee8e9f35b12f8
+[2026-12-17 13:30:18] timing hybrid n=10000 cores=2 threads=1 rep=4
+hybrid,10000,2,1,1,4,timing,-O3 -march=haswell -fopenmp,0.375882,64.333125,64.853163,,,,,,,,0.249454,63.999744,63.967729,0.116472,9ceee8e9f35b12f8
+[2026-12-17 13:31:26] timing hybrid n=10000 cores=4 threads=4 rep=4
+hybrid,10000,4,1,4,4,timing,-O3 -march=haswell -fopenmp,0.376905,34.111349,34.632302,,,,,,,,0.000016,34.111275,34.111275,0.000018,9ceee8e9f35b12f8
+[2026-12-17 13:32:03] timing hybrid n=10000 cores=4 threads=2 rep=4
+hybrid,10000,4,1,2,4,timing,-O3 -march=haswell -fopenmp,0.374089,34.471458,34.989530,,,,,,,,0.249084,34.138793,34.116671,0.105234,9ceee8e9f35b12f8
+[2026-12-17 13:32:41] timing hybrid n=10000 cores=10 threads=10 rep=4
+hybrid,10000,10,1,10,4,timing,-O3 -march=haswell -fopenmp,0.376987,13.950302,14.472377,,,,,,,,0.000017,13.950227,13.950227,0.000005,9ceee8e9f35b12f8
+[2026-12-17 13:32:58] timing hybrid n=10000 cores=10 threads=5 rep=4
+hybrid,10000,10,1,5,4,timing,-O3 -march=haswell -fopenmp,0.375308,14.306987,14.826496,,,,,,,,0.243472,13.980523,13.903996,0.158874,9ceee8e9f35b12f8
+[2026-12-17 13:33:16] timing hybrid n=10000 cores=20 threads=20 rep=4
+hybrid,10000,20,1,20,4,timing,-O3 -march=haswell -fopenmp,0.377123,6.742877,7.265656,,,,,,,,0.000029,6.742802,6.742802,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:33:25] timing hybrid n=10000 cores=20 threads=10 rep=4
+hybrid,10000,20,1,10,4,timing,-O3 -march=haswell -fopenmp,0.342128,7.066622,7.550838,,,,,,,,0.274802,6.700810,6.641046,0.150597,9ceee8e9f35b12f8
+[2026-12-17 13:33:36] timing hybrid n=1000 cores=1 threads=1 rep=5
+hybrid,1000,1,1,1,5,timing,-O3 -march=haswell -fopenmp,0.006345,0.124883,0.132647,,,,,,,,0.000019,0.124839,0.124839,0.000003,32a27e1ad4194d62
+[2026-12-17 13:33:38] timing hybrid n=1000 cores=2 threads=2 rep=5
+hybrid,1000,2,1,2,5,timing,-O3 -march=haswell -fopenmp,0.006588,0.067652,0.075676,,,,,,,,0.000019,0.067607,0.067607,0.000003,32a27e1ad4194d62
+[2026-12-17 13:33:41] timing hybrid n=1000 cores=2 threads=1 rep=5
+hybrid,1000,2,1,1,5,timing,-O3 -march=haswell -fopenmp,0.006976,0.070100,0.078461,,,,,,,,0.005359,0.063547,0.063352,0.003183,32a27e1ad4194d62
+[2026-12-17 13:33:44] timing hybrid n=1000 cores=4 threads=4 rep=5
+hybrid,1000,4,1,4,5,timing,-O3 -march=haswell -fopenmp,0.006354,0.037730,0.045666,,,,,,,,0.000019,0.037685,0.037685,0.000003,32a27e1ad4194d62
+[2026-12-17 13:33:46] timing hybrid n=1000 cores=4 threads=2 rep=5
+hybrid,1000,4,1,2,5,timing,-O3 -march=haswell -fopenmp,0.007038,0.040970,0.049435,,,,,,,,0.005154,0.035105,0.034469,0.002880,32a27e1ad4194d62
+[2026-12-17 13:33:49] timing hybrid n=1000 cores=10 threads=10 rep=5
+hybrid,1000,10,1,10,5,timing,-O3 -march=haswell -fopenmp,0.006500,0.017777,0.025818,,,,,,,,0.000019,0.017723,0.017723,0.000006,32a27e1ad4194d62
+[2026-12-17 13:33:52] timing hybrid n=1000 cores=10 threads=5 rep=5
+hybrid,1000,10,1,5,5,timing,-O3 -march=haswell -fopenmp,0.007153,0.021716,0.030337,,,,,,,,0.005138,0.015818,0.015421,0.002956,32a27e1ad4194d62
+[2026-12-17 13:33:56] timing hybrid n=1000 cores=20 threads=20 rep=5
+hybrid,1000,20,1,20,5,timing,-O3 -march=haswell -fopenmp,0.006373,0.012217,0.020236,,,,,,,,0.000012,0.012180,0.012180,0.000003,32a27e1ad4194d62
+[2026-12-17 13:33:58] timing hybrid n=1000 cores=20 threads=10 rep=5
+hybrid,1000,20,1,10,5,timing,-O3 -march=haswell -fopenmp,0.007077,0.016579,0.024991,,,,,,,,0.006162,0.009244,0.008735,0.003515,32a27e1ad4194d62
+[2026-12-17 13:34:01] timing hybrid n=5000 cores=1 threads=1 rep=5
+hybrid,5000,1,1,1,5,timing,-O3 -march=haswell -fopenmp,0.113104,15.685245,15.834158,,,,,,,,0.000028,15.685173,15.685173,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:34:19] timing hybrid n=5000 cores=2 threads=2 rep=5
+hybrid,5000,2,1,2,5,timing,-O3 -march=haswell -fopenmp,0.113551,7.923980,8.073433,,,,,,,,0.000029,7.923910,7.923910,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:34:30] timing hybrid n=5000 cores=2 threads=1 rep=5
+hybrid,5000,2,1,1,5,timing,-O3 -march=haswell -fopenmp,0.112973,8.017223,8.166276,,,,,,,,0.066643,7.928840,7.926950,0.024512,0c0be0c8f0baafcc
+[2026-12-17 13:34:41] timing hybrid n=5000 cores=4 threads=4 rep=5
+hybrid,5000,4,1,4,5,timing,-O3 -march=haswell -fopenmp,0.113725,4.246556,4.396306,,,,,,,,0.000018,4.246490,4.246490,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:34:48] timing hybrid n=5000 cores=4 threads=2 rep=5
+hybrid,5000,4,1,2,5,timing,-O3 -march=haswell -fopenmp,0.114252,4.347261,4.497797,,,,,,,,0.067653,4.257615,4.253496,0.026548,0c0be0c8f0baafcc
+[2026-12-17 13:34:55] timing hybrid n=5000 cores=10 threads=10 rep=5
+hybrid,5000,10,1,10,5,timing,-O3 -march=haswell -fopenmp,0.107907,1.714522,1.858675,,,,,,,,0.000028,1.714451,1.714451,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:34:59] timing hybrid n=5000 cores=10 threads=5 rep=5
+hybrid,5000,10,1,5,5,timing,-O3 -march=haswell -fopenmp,0.113873,1.845826,1.995993,,,,,,,,0.065724,1.759170,1.715273,0.063993,0c0be0c8f0baafcc
+[2026-12-17 13:35:04] timing hybrid n=5000 cores=20 threads=20 rep=5
+hybrid,5000,20,1,20,5,timing,-O3 -march=haswell -fopenmp,0.113296,0.837416,0.987422,,,,,,,,0.000029,0.837341,0.837341,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:35:08] timing hybrid n=5000 cores=20 threads=10 rep=5
+hybrid,5000,20,1,10,5,timing,-O3 -march=haswell -fopenmp,0.111312,0.902772,1.049535,,,,,,,,0.074581,0.804854,0.804391,0.023571,0c0be0c8f0baafcc
+[2026-12-17 13:35:11] timing hybrid n=10000 cores=1 threads=1 rep=5
+hybrid,10000,1,1,1,5,timing,-O3 -march=haswell -fopenmp,0.377032,127.405607,127.926427,,,,,,,,0.000027,127.405534,127.405534,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:37:22] timing hybrid n=10000 cores=2 threads=2 rep=5
+hybrid,10000,2,1,2,5,timing,-O3 -march=haswell -fopenmp,0.376760,63.922935,64.443482,,,,,,,,0.000025,63.922866,63.922866,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:38:29] timing hybrid n=10000 cores=2 threads=1 rep=5
+hybrid,10000,2,1,1,5,timing,-O3 -march=haswell -fopenmp,0.372817,63.961977,64.478884,,,,,,,,0.248036,63.630242,63.532518,0.180784,9ceee8e9f35b12f8
+[2026-12-17 13:39:36] timing hybrid n=10000 cores=4 threads=4 rep=5
+hybrid,10000,4,1,4,5,timing,-O3 -march=haswell -fopenmp,0.374915,34.025871,34.544319,,,,,,,,0.000027,34.025792,34.025792,0.000017,9ceee8e9f35b12f8
+[2026-12-17 13:40:27] timing hybrid n=10000 cores=4 threads=2 rep=5
+hybrid,10000,4,1,2,5,timing,-O3 -march=haswell -fopenmp,0.376194,34.370816,34.890225,,,,,,,,0.250816,34.036616,33.984926,0.134390,9ceee8e9f35b12f8
+[2026-12-17 13:41:10] timing hybrid n=10000 cores=10 threads=10 rep=5
+hybrid,10000,10,1,10,5,timing,-O3 -march=haswell -fopenmp,0.374864,13.939168,14.457852,,,,,,,,0.000016,13.939095,13.939095,0.000017,9ceee8e9f35b12f8
+[2026-12-17 13:41:27] timing hybrid n=10000 cores=10 threads=5 rep=5
+hybrid,10000,10,1,5,5,timing,-O3 -march=haswell -fopenmp,0.377202,14.300056,14.821134,,,,,,,,0.246784,13.970386,13.909256,0.143378,9ceee8e9f35b12f8
+[2026-12-17 13:41:57] timing hybrid n=10000 cores=20 threads=20 rep=5
+hybrid,10000,20,1,20,5,timing,-O3 -march=haswell -fopenmp,0.376822,6.705916,7.227764,,,,,,,,0.000028,6.705833,6.705833,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:42:06] timing hybrid n=10000 cores=20 threads=10 rep=5
+hybrid,10000,20,1,10,5,timing,-O3 -march=haswell -fopenmp,0.347683,7.081552,7.571514,,,,,,,,0.276900,6.713805,6.640457,0.164007,9ceee8e9f35b12f8
+[2026-12-17 13:42:17] hotspots hybrid n=1000 cores=1 threads=1 rep=1
+hybrid,1000,1,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.006245,0.125310,0.132985,2.679,0.0,0.865,,,,,0.000015,0.125259,0.125259,0.000002,32a27e1ad4194d62
+[2026-12-17 13:42:33] hpc-performance hybrid n=1000 cores=1 threads=1 rep=1
+hybrid,1000,1,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006489,0.125744,0.133646,2.778,,0.963,37.4,30.8,0.119,0.079,0.000013,0.125662,0.125662,0.000002,32a27e1ad4194d62
+[2026-12-17 13:42:52] hotspots hybrid n=1000 cores=2 threads=2 rep=1
+hybrid,1000,2,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.006265,0.069103,0.076795,2.611,0.0,0.905,,,,,0.000019,0.069047,0.069047,0.000004,32a27e1ad4194d62
+[2026-12-17 13:43:03] hpc-performance hybrid n=1000 cores=2 threads=2 rep=1
+hybrid,1000,2,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006098,0.071848,0.079413,2.739,,0.963,30.9,23.4,0.088,0.058,0.000013,0.071767,0.071767,0.000004,32a27e1ad4194d62
+[2026-12-17 13:43:22] hotspots hybrid n=1000 cores=2 threads=1 rep=1
+hybrid,1000,2,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.006948,0.069779,0.078139,2.622,0.010012,0.873,,,,,0.004852,0.064813,0.063993,0.001962,32a27e1ad4194d62
+[2026-12-17 13:43:33] hpc-performance hybrid n=1000 cores=2 threads=1 rep=1
+hybrid,1000,2,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006513,0.070446,0.078357,2.684,,0.952,56.9,35.8,0.134,0.089,0.004907,0.064755,0.064301,0.002834,32a27e1ad4194d62
+[2026-12-17 13:43:53] hotspots hybrid n=1000 cores=4 threads=4 rep=1
+hybrid,1000,4,1,4,1,hotspots,-O3 -march=haswell -fopenmp,0.005074,0.037413,0.044038,2.58,0.0,0.931,,,,,0.000018,0.037366,0.037366,0.000003,32a27e1ad4194d62
+[2026-12-17 13:44:05] hpc-performance hybrid n=1000 cores=4 threads=4 rep=1
+hybrid,1000,4,1,4,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006211,0.043858,0.051604,2.705,,0.988,47.1,46.2,0.100,0.067,0.000013,0.043765,0.043765,0.000003,32a27e1ad4194d62
+[2026-12-17 13:44:23] hotspots hybrid n=1000 cores=4 threads=2 rep=1
+hybrid,1000,4,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.006423,0.041015,0.049016,2.525,0.010012,0.872,,,,,0.004871,0.035787,0.035050,0.001088,32a27e1ad4194d62
+[2026-12-17 13:44:35] hpc-performance hybrid n=1000 cores=4 threads=2 rep=1
+hybrid,1000,4,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.007176,0.044221,0.052846,2.633,,0.976,42.2,40.6,0.125,0.068,0.005279,0.040494,0.036800,0.000868,32a27e1ad4194d62
+[2026-12-17 13:44:54] hotspots hybrid n=1000 cores=10 threads=10 rep=1
+hybrid,1000,10,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.006229,0.021931,0.029725,2.576,0.010012,0.986,,,,,0.000020,0.021869,0.021869,0.000006,32a27e1ad4194d62
+[2026-12-17 13:45:06] hpc-performance hybrid n=1000 cores=10 threads=10 rep=1
+hybrid,1000,10,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006291,0.035342,0.043196,2.701,,1.012,47.3,37.6,0.133,0.089,0.000020,0.035248,0.035248,0.000005,32a27e1ad4194d62
+[2026-12-17 13:45:25] hotspots hybrid n=1000 cores=10 threads=5 rep=1
+warning: hybrid_n1000_c10_N1_t5_hotspots_r1: no samples in function 'update_row_avx2'
+hybrid,1000,10,1,5,1,hotspots,-O3 -march=haswell -fopenmp,0.006582,0.024057,0.032093,2.495,,0.888,,,,,0.004540,0.017680,0.017106,0.004144,32a27e1ad4194d62
+[2026-12-17 13:45:39] hpc-performance hybrid n=1000 cores=10 threads=5 rep=1
+hybrid,1000,10,1,5,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006783,0.029562,0.037765,2.662,,0.976,44.4,34.6,0.169,0.105,0.004448,0.025205,0.023487,0.001690,32a27e1ad4194d62
+[2026-12-17 13:46:05] hotspots hybrid n=1000 cores=20 threads=20 rep=1
+hybrid,1000,20,1,20,1,hotspots,-O3 -march=haswell -fopenmp,0.006392,0.019439,0.027487,2.565,0.020023,0.934,,,,,0.000014,0.019390,0.019390,0.000003,32a27e1ad4194d62
+[2026-12-17 13:46:17] hpc-performance hybrid n=1000 cores=20 threads=20 rep=1
+hybrid,1000,20,1,20,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006107,0.047790,0.055525,2.725,,1.06,69.5,41.5,0.143,0.103,0.000020,0.047694,0.047694,0.000005,32a27e1ad4194d62
+[2026-12-17 13:46:35] hotspots hybrid n=1000 cores=20 threads=10 rep=1
+hybrid,1000,20,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.007225,0.021568,0.030171,2.572,0.010012,0.903,,,,,0.005881,0.014524,0.014079,0.003234,32a27e1ad4194d62
+[2026-12-17 13:46:47] hpc-performance hybrid n=1000 cores=20 threads=10 rep=1
+hybrid,1000,20,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.006846,0.036113,0.044318,2.78,,1.016,38.6,46.8,0.162,0.108,0.005445,0.030861,0.029288,0.001960,32a27e1ad4194d62
+[2026-12-17 13:47:06] hotspots hybrid n=5000 cores=1 threads=1 rep=1
+hybrid,5000,1,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.113566,15.885388,16.035443,18.573,1.872167,0.853,,,,,0.000028,15.885274,15.885274,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:47:33] hpc-performance hybrid n=5000 cores=1 threads=1 rep=1
+hybrid,5000,1,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.110165,15.948344,16.095092,18.725,,0.859,20.2,9.1,0.960,1.736,0.000016,15.948115,15.948115,0.000005,0c0be0c8f0baafcc
+[2026-12-17 13:48:08] hotspots hybrid n=5000 cores=2 threads=2 rep=1
+hybrid,5000,2,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.109624,7.998538,8.144237,10.676,1.962271,0.855,,,,,0.000028,7.998430,7.998430,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:48:28] hpc-performance hybrid n=5000 cores=2 threads=2 rep=1
+hybrid,5000,2,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111117,8.061498,8.209616,10.922,,0.862,21.3,7,2.291,2.521,0.000027,8.061250,8.061250,0.000007,0c0be0c8f0baafcc
+[2026-12-17 13:48:55] hotspots hybrid n=5000 cores=2 threads=1 rep=1
+hybrid,5000,2,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.112612,8.122105,8.271397,10.766,1.651912,0.868,,,,,0.066691,8.033952,8.028111,0.026473,0c0be0c8f0baafcc
+[2026-12-17 13:49:15] hpc-performance hybrid n=5000 cores=2 threads=1 rep=1
+hybrid,5000,2,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.103395,8.185209,8.325328,10.956,,0.875,22.3,7.8,2.380,2.724,0.064483,8.099613,8.048463,0.071518,0c0be0c8f0baafcc
+[2026-12-17 13:49:42] hotspots hybrid n=5000 cores=4 threads=4 rep=1
+hybrid,5000,4,1,4,1,hotspots,-O3 -march=haswell -fopenmp,0.112809,4.245232,4.394228,6.925,2.012329,0.848,,,,,0.000026,4.245121,4.245121,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:49:58] hpc-performance hybrid n=5000 cores=4 threads=4 rep=1
+hybrid,5000,4,1,4,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111251,4.323183,4.471108,7.114,,0.859,18.4,6.4,3.720,3.565,0.000026,4.322932,4.322932,0.000018,0c0be0c8f0baafcc
+[2026-12-17 13:50:22] hotspots hybrid n=5000 cores=4 threads=2 rep=1
+hybrid,5000,4,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.113158,4.355069,4.504592,6.982,1.842132,0.861,,,,,0.067161,4.265846,4.248947,0.037856,0c0be0c8f0baafcc
+[2026-12-17 13:50:38] hpc-performance hybrid n=5000 cores=4 threads=2 rep=1
+hybrid,5000,4,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111072,4.405443,4.554184,7.131,,0.87,19.2,7.9,3.690,3.604,0.066669,4.317091,4.282775,0.055199,0c0be0c8f0baafcc
+[2026-12-17 13:51:02] hotspots hybrid n=5000 cores=10 threads=10 rep=1
+hybrid,5000,10,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.113200,1.741227,1.891464,4.434,1.852144,0.863,,,,,0.000027,1.741101,1.741101,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:51:15] hpc-performance hybrid n=5000 cores=10 threads=10 rep=1
+hybrid,5000,10,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111712,1.762681,1.910903,4.576,,0.865,17.8,7.2,5.651,5.393,0.000016,1.762437,1.762437,0.000017,0c0be0c8f0baafcc
+[2026-12-17 13:51:36] hotspots hybrid n=5000 cores=10 threads=5 rep=1
+hybrid,5000,10,1,5,1,hotspots,-O3 -march=haswell -fopenmp,0.113001,1.821920,1.971662,4.453,2.152491,0.871,,,,,0.066058,1.734598,1.725480,0.029590,0c0be0c8f0baafcc
+[2026-12-17 13:51:49] hpc-performance hybrid n=5000 cores=10 threads=5 rep=1
+hybrid,5000,10,1,5,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111740,1.847075,1.995926,4.556,,0.878,17.9,8.1,5.781,5.553,0.064787,1.760822,1.736501,0.045378,0c0be0c8f0baafcc
+[2026-12-17 13:52:17] hotspots hybrid n=5000 cores=20 threads=20 rep=1
+hybrid,5000,20,1,20,1,hotspots,-O3 -march=haswell -fopenmp,0.113122,0.842622,0.992350,3.526,1.581831,0.816,,,,,0.000028,0.842506,0.842506,0.000006,0c0be0c8f0baafcc
+[2026-12-17 13:52:32] hpc-performance hybrid n=5000 cores=20 threads=20 rep=1
+hybrid,5000,20,1,20,1,hpc-performance,-O3 -march=haswell -fopenmp,0.106304,0.852254,0.998202,3.709,,0.817,12.3,5.8,0.623,0.647,0.000029,0.852013,0.852013,0.000005,0c0be0c8f0baafcc
+[2026-12-17 13:53:05] hotspots hybrid n=5000 cores=20 threads=10 rep=1
+hybrid,5000,20,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.108240,0.906485,1.050470,3.67,1.721993,0.817,,,,,0.074026,0.809184,0.808837,0.023389,0c0be0c8f0baafcc
+[2026-12-17 13:53:18] hpc-performance hybrid n=5000 cores=20 threads=10 rep=1
+hybrid,5000,20,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.111309,0.929174,1.076457,3.739,,0.831,10.6,3.1,0.770,0.471,0.074699,0.831812,0.829458,0.024962,0c0be0c8f0baafcc
+[2026-12-17 13:53:48] hotspots hybrid n=10000 cores=1 threads=1 rep=1
+hybrid,10000,1,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.380460,128.149346,128.675149,131.212,14.446720,0.857,,,,,0.000015,128.149231,128.149231,0.000007,9ceee8e9f35b12f8
+[2026-12-17 13:56:12] hpc-performance hybrid n=10000 cores=1 threads=1 rep=1
+hybrid,10000,1,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.371810,128.407835,128.924737,131.563,,0.858,21,6.4,2.944,1.977,0.000026,128.407602,128.407602,0.000006,9ceee8e9f35b12f8
+[2026-12-17 13:58:45] hotspots hybrid n=10000 cores=2 threads=2 rep=1
+hybrid,10000,2,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.373797,64.227658,64.746211,67.285,14.556848,0.854,,,,,0.000018,64.227556,64.227556,0.000007,9ceee8e9f35b12f8
+[2026-12-17 14:00:03] hpc-performance hybrid n=10000 cores=2 threads=2 rep=1
+hybrid,10000,2,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.371784,64.651690,65.168625,67.821,,0.858,20.7,6.4,5.628,4.394,0.000029,64.651445,64.651445,0.000007,9ceee8e9f35b12f8
+[2026-12-17 14:01:30] hotspots hybrid n=10000 cores=2 threads=1 rep=1
+hybrid,10000,2,1,1,1,hotspots,-O3 -march=haswell -fopenmp,0.375467,64.907138,65.428402,67.91,14.636941,0.864,,,,,0.250502,64.573502,64.466861,0.188748,9ceee8e9f35b12f8
+[2026-12-17 14:02:49] hpc-performance hybrid n=10000 cores=2 threads=1 rep=1
+hybrid,10000,2,1,1,1,hpc-performance,-O3 -march=haswell -fopenmp,0.365196,64.992881,65.503753,68.095,,0.865,21.4,6.6,5.647,4.402,0.250566,64.657693,64.257413,0.484164,9ceee8e9f35b12f8
+[2026-12-17 14:04:25] hotspots hybrid n=10000 cores=4 threads=4 rep=1
+hybrid,10000,4,1,4,1,hotspots,-O3 -march=haswell -fopenmp,0.376319,34.331084,34.852757,37.398,16.729362,0.852,,,,,0.000016,34.330955,34.330955,0.000007,9ceee8e9f35b12f8
+[2026-12-17 14:05:12] hpc-performance hybrid n=10000 cores=4 threads=4 rep=1
+hybrid,10000,4,1,4,1,hpc-performance,-O3 -march=haswell -fopenmp,0.374121,34.627552,35.147253,37.799,,0.855,20.7,6.5,8.288,9.111,0.000016,34.627294,34.627294,0.000007,9ceee8e9f35b12f8
+[2026-12-17 14:06:09] hotspots hybrid n=10000 cores=4 threads=2 rep=1
+hybrid,10000,4,1,2,1,hotspots,-O3 -march=haswell -fopenmp,0.371427,34.679698,35.196772,37.745,15.337752,0.858,,,,,0.253966,34.341769,34.267294,0.157816,9ceee8e9f35b12f8
+[2026-12-17 14:07:04] hpc-performance hybrid n=10000 cores=4 threads=2 rep=1
+hybrid,10000,4,1,2,1,hpc-performance,-O3 -march=haswell -fopenmp,0.375059,34.972239,35.493285,38.077,,0.861,21.8,6.5,8.289,9.093,0.251416,34.635919,34.424686,0.295434,9ceee8e9f35b12f8
+[2026-12-17 14:08:02] hotspots hybrid n=10000 cores=10 threads=10 rep=1
+hybrid,10000,10,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.375827,14.020216,14.541517,17.095,16.569177,0.867,,,,,0.000026,14.020109,14.020109,0.000006,9ceee8e9f35b12f8
+[2026-12-17 14:08:29] hpc-performance hybrid n=10000 cores=10 threads=10 rep=1
+hybrid,10000,10,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.373221,14.237873,14.756747,17.404,,0.871,21.6,6.8,19.462,19.315,0.000026,14.237638,14.237638,0.000006,9ceee8e9f35b12f8
+[2026-12-17 14:09:03] hotspots hybrid n=10000 cores=10 threads=5 rep=1
+hybrid,10000,10,1,5,1,hotspots,-O3 -march=haswell -fopenmp,0.357313,14.389230,14.898144,17.285,16.559165,0.872,,,,,0.246178,14.058435,13.988678,0.153802,9ceee8e9f35b12f8
+[2026-12-17 14:09:30] hpc-performance hybrid n=10000 cores=10 threads=5 rep=1
+hybrid,10000,10,1,5,1,hpc-performance,-O3 -march=haswell -fopenmp,0.364587,14.556868,15.067022,17.644,,0.875,21.3,6.7,19.309,19.201,0.246216,14.225905,14.058510,0.251523,9ceee8e9f35b12f8
+[2026-12-17 14:10:06] hotspots hybrid n=10000 cores=20 threads=20 rep=1
+hybrid,10000,20,1,20,1,hotspots,-O3 -march=haswell -fopenmp,0.373347,6.782545,7.302871,9.881,14.977334,0.835,,,,,0.000027,6.782424,6.782424,0.000016,9ceee8e9f35b12f8
+[2026-12-17 14:10:25] hpc-performance hybrid n=10000 cores=20 threads=20 rep=1
+hybrid,10000,20,1,20,1,hpc-performance,-O3 -march=haswell -fopenmp,0.371524,6.921146,7.438518,10.113,,0.842,18,6.3,20.804,11.700,0.000027,6.920884,6.920884,0.000006,9ceee8e9f35b12f8
+[2026-12-17 14:10:52] hotspots hybrid n=10000 cores=20 threads=10 rep=1
+hybrid,10000,20,1,10,1,hotspots,-O3 -march=haswell -fopenmp,0.344471,7.148981,7.635663,10.18,14.276523,0.839,,,,,0.274813,6.781610,6.709754,0.164246,9ceee8e9f35b12f8
+[2026-12-17 14:11:12] hpc-performance hybrid n=10000 cores=20 threads=10 rep=1
+hybrid,10000,20,1,10,1,hpc-performance,-O3 -march=haswell -fopenmp,0.330080,7.246183,7.719267,10.387,,0.843,17.9,6.1,20.533,10.541,0.275054,6.880961,6.848757,0.122158,9ceee8e9f35b12f8
+[2026-12-17 14:11:40] packing raw VTune results
+[2026-12-17 14:12:07] done: /home/users/mfarias/mpi-mult-matrix-hybrid/results/raw/mpi/845974

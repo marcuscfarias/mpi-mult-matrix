@@ -1,0 +1,6 @@
+Source File,Source Line,CPU Time,CPU Time:Effective Time,CPU Time:Effective Time:Idle,CPU Time:Effective Time:Poor,CPU Time:Effective Time:Ok,CPU Time:Effective Time:Ideal,CPU Time:Effective Time:Over,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate
+[Unknown source file],[Unknown],0.670776,0.670776,0.160185,0.510591,0.0,0.0,0.0,0.0,0.0,2415000000,29.3,29.3,0.876190
+avx2intrin.h,121,0.060070,0.060070,0.0,0.060070,0.0,0.0,0.0,0.0,0.0,138000000,100.0,100.0,0.333333
+avx2intrin.h,562,0.040046,0.040046,0.0,0.040046,0.0,0.0,0.0,0.0,0.0,69000000,32.6,32.6,2.666667
+avxintrin.h,935,0.010012,0.010012,0.0,0.010012,0.0,0.0,0.0,0.0,0.0,46000000,100.0,100.0,0.500000
+matrix.c,78,0.010012,0.010012,0.0,0.010012,0.0,0.0,0.0,0.0,0.0,0,,,0.0

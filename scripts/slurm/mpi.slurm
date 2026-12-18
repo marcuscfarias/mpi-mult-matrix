@@ -23,7 +23,10 @@
 #                          -fopenmp to it
 #
 # The sequential results of each size must be in results/raw/seq: they give the
-# checksum that every run must repeat.
+# checksum that every run must repeat. The exception is for sizes that would take the
+# sequential version too long, which must be named:
+#   WITHOUT_SEQUENTIAL     sizes checked only against the first run of this job. It
+#                          shows that the versions agree, and there is no speedup
 
 # Before "set -u": the Intel script reads unset variables.
 source /home/intel/oneapi/vtune/2021.1.1/vtune-vars.sh > /dev/null
@@ -38,6 +41,7 @@ OPT=${OPT:--O2}
 OPTIMIZED_FLAGS=${OPTIMIZED_FLAGS:--O3 -march=haswell}
 HYBRID_FLAGS="$OPTIMIZED_FLAGS -fopenmp"
 PROCESSES_PER_NODE=${PROCESSES_PER_NODE:-1 2}
+WITHOUT_SEQUENTIAL=${WITHOUT_SEQUENTIAL:-}
 PROFILE=${PROFILE:-yes}
 case $PROFILE in yes|no) ;; *) echo "error: PROFILE must be yes or no" >&2; exit 1 ;; esac
 
@@ -67,6 +71,7 @@ record_job() {
     echo "versions=$VERSIONS sizes=$SIZES cores=$CORES_LIST reps=$REPS profile=$PROFILE opt=$OPT"
     echo "optimized_flags=$OPTIMIZED_FLAGS"
     echo "hybrid_flags=$HYBRID_FLAGS processes_per_node=$PROCESSES_PER_NODE (hybrid only)"
+    echo "without_sequential=${WITHOUT_SEQUENTIAL:-none}"
     gcc --version | head -1
     mpirun --version | head -1
     echo "mpicc=$(mpicc --showme)"
@@ -163,7 +168,8 @@ sequential_checksum() {
 declare -A checksums
 for n in $SIZES; do
     checksums[$n]=$(sequential_checksum "$n")
-    [ -n "${checksums[$n]}" ] || die "no sequential result for n=$n"
+    [ -n "${checksums[$n]}" ] || [[ " $WITHOUT_SEQUENTIAL " == *" $n "* ]] ||
+        die "no sequential result for n=$n; to measure it anyway, add it to WITHOUT_SEQUENTIAL"
 done
 for cores in $CORES_LIST; do
     [ $((cores % NODES)) -eq 0 ] || die "$cores cores do not split evenly among $NODES nodes"
@@ -215,6 +221,10 @@ collect() {
         OPT=$(flags_of "$version") EXPECTED_CHECKSUM=${checksums[$n]} "$project/scripts/collect.sh" \
         "$analysis" "$n" "$rep" $(launcher "$version" "$cores" "$threads") \
         "bin/matmul_$version" "A$n.bin" "B$n.bin"
+    if [ -z "${checksums[$n]}" ]; then
+        checksums[$n]=$(tail -1 "$OUT_DIR/runs.csv" | awk -F, '{ print $NF }')
+        log "warning: n=$n has no sequential result; the next runs must repeat this checksum"
+    fi
 }
 
 # Same order as seq.slurm: official times first, repetitions outside. The versions
